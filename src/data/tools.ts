@@ -1,7 +1,7 @@
 // One entry per tool page. The homepage, tool pages and sitemap are built from this list.
 
-export type Category = 'Image Tools' | 'PDF Tools' | 'Video/Audio Tools';
-export const CATEGORIES: Category[] = ['Image Tools', 'PDF Tools', 'Video/Audio Tools'];
+export type Category = 'Images' | 'PDF' | 'Word & Docs' | 'Video & Audio';
+export const CATEGORIES: Category[] = ['Images', 'PDF', 'Word & Docs', 'Video & Audio'];
 
 export type ToolKind =
   | 'image'
@@ -41,7 +41,7 @@ export const TOOLS: Tool[] = [
   {
     slug: 'image-compressor',
     kind: 'image',
-    category: 'Image Tools',
+    category: 'Images',
     compress: true,
     name: 'Image Compressor',
     summary: 'Shrink JPG, PNG and WebP images with a quality slider and see how much you save.',
@@ -63,7 +63,7 @@ export const TOOLS: Tool[] = [
   {
     slug: 'image-converter',
     kind: 'image',
-    category: 'Image Tools',
+    category: 'Images',
     output: 'image/jpeg',
     name: 'Image Converter',
     summary: 'Convert between JPG, PNG and WebP in batches, and strip EXIF photo metadata.',
@@ -85,7 +85,7 @@ export const TOOLS: Tool[] = [
   {
     slug: 'webp-to-png',
     kind: 'image',
-    category: 'Image Tools',
+    category: 'Images',
     output: 'image/png',
     name: 'WebP to PNG',
     summary: 'Turn WebP images into widely supported PNG files and keep transparency.',
@@ -107,7 +107,7 @@ export const TOOLS: Tool[] = [
   {
     slug: 'jpg-to-webp',
     kind: 'image',
-    category: 'Image Tools',
+    category: 'Images',
     output: 'image/webp',
     name: 'JPG to WebP',
     summary: 'Make photos lighter for the web by converting JPG to WebP.',
@@ -129,7 +129,7 @@ export const TOOLS: Tool[] = [
   {
     slug: 'png-to-jpg',
     kind: 'image',
-    category: 'Image Tools',
+    category: 'Images',
     output: 'image/jpeg',
     name: 'PNG to JPG',
     summary: 'Convert PNG graphics and screenshots to compact JPG files.',
@@ -151,7 +151,7 @@ export const TOOLS: Tool[] = [
   {
     slug: 'merge-pdf',
     kind: 'merge-pdf',
-    category: 'PDF Tools',
+    category: 'PDF',
     name: 'Merge PDF',
     summary: 'Combine several PDF files into one, in the order you choose.',
     keywords: 'combine join append pdf documents',
@@ -172,7 +172,7 @@ export const TOOLS: Tool[] = [
   {
     slug: 'images-to-pdf',
     kind: 'images-to-pdf',
-    category: 'PDF Tools',
+    category: 'PDF',
     name: 'Images to PDF',
     summary: 'Turn JPG and PNG images into a single PDF, one image per page.',
     keywords: 'jpg to pdf png to pdf photo scan convert',
@@ -193,7 +193,7 @@ export const TOOLS: Tool[] = [
   {
     slug: 'pdf-to-jpg',
     kind: 'pdf-to-jpg',
-    category: 'PDF Tools',
+    category: 'PDF',
     name: 'PDF to JPG',
     summary: 'Save every page of a PDF as a JPG image.',
     keywords: 'pdf to image picture extract pages jpeg',
@@ -214,7 +214,7 @@ export const TOOLS: Tool[] = [
   {
     slug: 'word-to-pdf',
     kind: 'word-to-pdf',
-    category: 'PDF Tools',
+    category: 'Word & Docs',
     name: 'Word to PDF',
     summary: 'Preview a .docx file and save it as a PDF without uploading it.',
     keywords: 'docx doc to pdf word document convert',
@@ -235,7 +235,7 @@ export const TOOLS: Tool[] = [
   {
     slug: 'pdf-to-word',
     kind: 'pdf-to-word',
-    category: 'PDF Tools',
+    category: 'Word & Docs',
     name: 'PDF to Word',
     summary: 'Pull the text out of a PDF into an editable .docx file.',
     keywords: 'pdf to docx editable text extract word document',
@@ -256,7 +256,7 @@ export const TOOLS: Tool[] = [
   {
     slug: 'mp4-to-mp3',
     kind: 'media',
-    category: 'Video/Audio Tools',
+    category: 'Video & Audio',
     job: 'mp3',
     name: 'MP4 to MP3',
     summary: 'Extract MP3 audio from MP4, MOV or WebM videos.',
@@ -278,7 +278,7 @@ export const TOOLS: Tool[] = [
   {
     slug: 'video-converter',
     kind: 'media',
-    category: 'Video/Audio Tools',
+    category: 'Video & Audio',
     job: 'mp4',
     name: 'Video Converter',
     summary: 'Convert MOV, WebM, MKV and other videos to MP4 on your device.',

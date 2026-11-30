@@ -1,10 +1,11 @@
 ---
 import Dropzone from '../Dropzone.astro';
 import Feedback from '../Feedback.astro';
+import Queue from '../Queue.astro';
 ---
 
 <div class="space-y-4" data-tool="images-to-pdf">
-  <Dropzone accept="image/jpeg,image/png,.jpg,.jpeg,.png" multiple label="Drop images here" hint="JPG or PNG. Each image becomes one page." />
+  <Dropzone accept="image/jpeg,image/png,.jpg,.jpeg,.png" multiple label="Drop images here" formats={['JPG', 'PNG']} hint="Each image becomes one page. No fixed size limit." />
   <div class="card grid gap-4 sm:grid-cols-2">
     <label class="field">
       Page size
@@ -23,10 +24,10 @@ import Feedback from '../Feedback.astro';
       </select>
     </label>
   </div>
-  <ol class="space-y-2" data-list aria-label="Images in page order"></ol>
-  <div class="flex flex-wrap gap-3">
+  <Queue label="Images in page order" ordered follow />
+  <div class="flex flex-wrap items-center gap-2">
     <button type="button" class="btn-primary" data-convert disabled>Create PDF</button>
-    <button type="button" class="btn-ghost" data-clear hidden>Clear all</button>
+    <button type="button" class="btn-ghost h-10!" data-clear hidden>Clear all</button>
   </div>
   <Feedback />
 </div>

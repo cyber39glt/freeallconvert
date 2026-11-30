@@ -2,6 +2,7 @@ import { Document, HeadingLevel, Packer, PageOrientation, Paragraph, TextRun } f
 import { $, errorMessage, nextFrame, progress, saveBlob, setBusy, setupDropzone, status } from '../lib/dom.ts';
 import { baseName, formatBytes, isPdf } from '../lib/files.ts';
 import { openPdf, pdfErrorMessage } from '../lib/pdfjs.ts';
+import { renderSelected, setOutputSize } from '../lib/queue.ts';
 import { bodySize, buildLines, buildParagraphs, headingLevel, type Paragraph as TextBlock, type TextPiece } from '../lib/pdf-text.ts';
 
 const DOCX_TYPE = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
@@ -60,8 +61,7 @@ export default function init(root: HTMLElement): void {
   const selected = $(root, '[data-selected]');
 
   function render(): void {
-    selected.textContent = file ? `${file.name} (${formatBytes(file.size)})` : '';
-    selected.hidden = !file;
+    renderSelected(selected, file);
     convert.disabled = !file;
     clear.hidden = !file;
   }
@@ -126,6 +126,7 @@ export default function init(root: HTMLElement): void {
       const packed = await Packer.toBlob(buildDocument(pages, size.width, size.height));
       const blob = new Blob([packed], { type: DOCX_TYPE });
       saveBlob(blob, `${baseName(source.name)}.docx`);
+      setOutputSize(root, blob.size);
       const note = empty ? ` ${empty} page(s) had no selectable text and were left blank.` : '';
       status(root, `Created a Word file from ${pages.length} page(s) (${formatBytes(blob.size)}). Your download has started.${note}`, 'success');
     } catch (error) {

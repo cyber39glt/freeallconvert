@@ -1,18 +1,25 @@
 ---
+import Icon from './Icon.astro';
+
 interface Props {
   accept: string;
   multiple?: boolean;
   label: string;
-  hint: string;
+  hint: string; // File size limit and other notes.
+  formats: string[];
 }
-const { accept, multiple = false, label, hint } = Astro.props;
+const { accept, multiple = false, label, hint, formats } = Astro.props;
 ---
 
 <label class="dropzone" data-dropzone>
-  <span class="text-4xl" aria-hidden="true">📂</span>
-  <span class="text-lg font-semibold">{label}</span>
-  <span class="text-sm text-slate-600 dark:text-slate-400">{hint}</span>
-  <span class="btn-primary mt-2" aria-hidden="true">Browse files</span>
+  <span class="dropzone-icon"><Icon name="upload" size={22} /></span>
+  <span class="mt-4 text-base font-semibold tracking-tight">{label}</span>
+  <span class="mt-1 text-[13px] text-muted">or choose from your device</span>
+  <span class="btn-primary mt-4" aria-hidden="true">Browse files</span>
+  <span class="mt-5 flex flex-wrap justify-center gap-1.5">
+    {formats.map((format) => <span class="format-pill">{format}</span>)}
+  </span>
+  <span class="mt-2 text-xs text-muted">{hint}</span>
   <!-- Enabled by the tool script once it is ready. -->
   <input type="file" class="sr-only" accept={accept} multiple={multiple} disabled />
 </label>

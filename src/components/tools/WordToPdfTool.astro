@@ -4,8 +4,8 @@ import Feedback from '../Feedback.astro';
 ---
 
 <div class="space-y-4" data-tool="word-to-pdf">
-  <Dropzone accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" label="Drop a Word file here" hint="One .docx file, up to 50 MB." />
-  <p class="file-name" data-selected hidden></p>
+  <Dropzone accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" label="Drop a Word file here" formats={['DOCX']} hint="One file, up to 50 MB and 200 pages." />
+  <ul class="queue" data-selected data-follow aria-label="Selected file" hidden></ul>
   <div class="card grid gap-4 sm:grid-cols-2">
     <label class="field">
       Paper size
@@ -14,18 +14,18 @@ import Feedback from '../Feedback.astro';
         <option value="letter">US Letter</option>
       </select>
     </label>
-    <p class="text-xs text-slate-600 dark:text-slate-400">
+    <p class="text-xs leading-relaxed text-muted">
       The layout is simplified and can differ from Microsoft Word. Text in the PDF is saved as an image, so it cannot be selected or searched.
     </p>
   </div>
-  <div class="flex flex-wrap gap-3">
+  <div class="flex flex-wrap items-center gap-2">
     <button type="button" class="btn-primary" data-convert disabled>Download PDF</button>
-    <button type="button" class="btn-ghost" data-clear hidden>Clear</button>
+    <button type="button" class="btn-ghost h-10!" data-clear hidden>Clear</button>
   </div>
   <Feedback />
   <section data-preview-section hidden>
-    <h2 class="mb-2 text-lg font-semibold">Preview</h2>
-    <div class="max-h-[70vh] overflow-x-hidden overflow-y-auto rounded-xl border border-slate-300 bg-slate-300 dark:border-slate-700" data-preview tabindex="0">
+    <h2 class="eyebrow mb-2">Preview</h2>
+    <div class="max-h-[70vh] overflow-x-hidden overflow-y-auto rounded-xl border border-line bg-[#cbd5e1]" data-preview tabindex="0">
       <div class="mx-auto overflow-hidden" data-preview-sizer></div>
     </div>
   </section>

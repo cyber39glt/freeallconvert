@@ -23,8 +23,8 @@ const accept = isAudio
     <strong>Compatibility mode:</strong> SharedArrayBuffer is not available on this page, so the converter
     uses its single-threaded engine. Your files still stay on your device. Large videos take longer.
   </p>
-  <Dropzone accept={accept} label="Drop a video here" hint={isAudio ? 'MP4, MOV or WebM, under 2 GB.' : 'MOV, WebM, MKV, AVI, MP4 and more, under 2 GB.'} />
-  <p class="file-name" data-selected hidden></p>
+  <Dropzone accept={accept} label="Drop a video here" formats={isAudio ? ['MP4', 'MOV', 'WEBM'] : ['MOV', 'WEBM', 'MKV', 'AVI', 'MP4']} hint={isAudio ? 'One video, under 2 GB.' : 'One video, under 2 GB. Other common video formats also work.'} />
+  <ul class="queue" data-selected data-follow aria-label="Selected file" hidden></ul>
   <div class="card grid gap-4 sm:grid-cols-2">
     {isAudio ? (
       <label class="field">
@@ -56,10 +56,10 @@ const accept = isAudio
       </>
     )}
   </div>
-  <div class="flex flex-wrap gap-3">
+  <div class="flex flex-wrap items-center gap-2">
     <button type="button" class="btn-primary" data-convert disabled>{isAudio ? 'Extract MP3' : 'Convert to MP4'}</button>
-    <button type="button" class="btn-ghost" data-cancel data-keep-enabled hidden>Cancel</button>
-    <button type="button" class="btn-ghost" data-clear hidden>Clear</button>
+    <button type="button" class="btn-ghost h-10!" data-cancel data-keep-enabled hidden>Cancel</button>
+    <button type="button" class="btn-ghost h-10!" data-clear hidden>Clear</button>
   </div>
   <Feedback />
   <div class="flex flex-col items-start gap-3" data-result></div>

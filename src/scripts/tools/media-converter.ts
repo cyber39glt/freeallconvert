@@ -1,6 +1,7 @@
 import { FFFSType, FFmpeg } from '@ffmpeg/ffmpeg';
 import { $, downloadLink, el, errorMessage, progress, setBusy, setupDropzone, status } from '../lib/dom.ts';
 import { loadEngine } from '../lib/ffmpeg.ts';
+import { renderSelected, setOutputSize } from '../lib/queue.ts';
 import { baseName, extensionOf, ffmpegArgs, formatBytes, type MediaJob } from '../lib/files.ts';
 
 const LARGE_FILE = 500 * 1024 * 1024;
@@ -34,8 +35,7 @@ export default function init(root: HTMLElement): void {
   }
 
   function render(): void {
-    selected.textContent = file ? `${file.name} (${formatBytes(file.size)})` : '';
-    selected.hidden = !file;
+    renderSelected(selected, file);
     convert.disabled = !file || unsupported;
     clear.hidden = !file;
   }
@@ -156,6 +156,7 @@ export default function init(root: HTMLElement): void {
       const link = downloadLink(resultUrl, name, `Download ${job.toUpperCase()} (${formatBytes(blob.size)})`);
       link.className = 'btn-primary';
       result.append(preview, link);
+      setOutputSize(root, blob.size);
       status(root, 'Done! Preview the result, then download it.', 'success');
     } catch (error) {
       // A failed run can leave the engine in a bad state, so start over next time.

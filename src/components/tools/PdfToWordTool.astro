@@ -4,14 +4,14 @@ import Feedback from '../Feedback.astro';
 ---
 
 <div class="space-y-4" data-tool="pdf-to-word">
-  <Dropzone accept="application/pdf,.pdf" label="Drop a PDF here" hint="One PDF with selectable text." />
-  <p class="file-name" data-selected hidden></p>
+  <Dropzone accept="application/pdf,.pdf" label="Drop a PDF here" formats={['PDF']} hint="One PDF with selectable text. No fixed size limit." />
+  <ul class="queue" data-selected data-follow aria-label="Selected file" hidden></ul>
   <p class="notice">
     This tool converts <strong>text</strong>. Images, tables and the exact page design are not recreated, and scanned PDFs need OCR, which is not included.
   </p>
-  <div class="flex flex-wrap gap-3">
+  <div class="flex flex-wrap items-center gap-2">
     <button type="button" class="btn-primary" data-convert disabled>Convert to Word</button>
-    <button type="button" class="btn-ghost" data-clear hidden>Clear</button>
+    <button type="button" class="btn-ghost h-10!" data-clear hidden>Clear</button>
   </div>
   <Feedback />
 </div>

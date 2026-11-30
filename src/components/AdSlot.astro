@@ -1,13 +1,13 @@
 ---
 interface Props {
   position: 'top-banner' | 'sidebar';
+  class?: string;
 }
-const { position } = Astro.props;
+const { position, class: className = position === 'top-banner' ? 'min-h-[90px] w-full' : 'min-h-[250px] w-full lg:min-h-[600px]' } = Astro.props;
 // The reserved size stops the page from jumping when an ad loads.
-const size = position === 'top-banner' ? 'min-h-[90px] w-full' : 'min-h-[250px] w-full lg:min-h-[600px]';
 ---
 
 <!-- AdSense: replace the contents of this div with your ad unit. -->
-<div id={`ad-${position}`} data-ad-slot={position} class={`ad-slot ${size}`}>
-  Advertisement ({position === 'top-banner' ? 'top banner' : 'sidebar'})
+<div id={`ad-${position}`} data-ad-slot={position} class:list={['ad-slot', className]}>
+  Advertisement
 </div>

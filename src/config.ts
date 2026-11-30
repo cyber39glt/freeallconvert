@@ -23,5 +23,7 @@ export const THIRD_PARTY = [
   { name: 'DOMPurify', use: 'cleaning document content', license: 'MPL-2.0 or Apache-2.0', url: 'https://github.com/cure53/DOMPurify', main: false },
   { name: 'JSZip', use: 'ZIP downloads', license: 'MIT or GPL-3.0-or-later', url: 'https://github.com/Stuk/jszip', main: false },
   { name: 'Astro', use: 'building the site', license: 'MIT', url: 'https://github.com/withastro/astro', main: false },
+  { name: 'Inter', use: 'interface typeface, loaded from Google Fonts', license: 'SIL Open Font License 1.1', url: 'https://github.com/rsms/inter', main: false },
+  { name: 'JetBrains Mono', use: 'typeface for file sizes and formats, loaded from Google Fonts', license: 'SIL Open Font License 1.1', url: 'https://github.com/JetBrains/JetBrainsMono', main: false },
   { name: 'Tailwind CSS', use: 'styling', license: 'MIT', url: 'https://github.com/tailwindlabs/tailwindcss', main: false },
 ];

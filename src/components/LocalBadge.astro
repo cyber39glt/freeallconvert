@@ -1,0 +1,13 @@
+---
+import Icon from './Icon.astro';
+import { PRIVACY_BADGE } from '../config';
+
+interface Props {
+  class?: string;
+}
+---
+
+<p class:list={['inline-flex items-start gap-2 rounded-lg border border-line bg-surface px-3 py-2 text-left text-xs font-medium text-muted', Astro.props.class]}>
+  <Icon name="lock" size={14} class="mt-px shrink-0 text-accent-text" />
+  <span>{PRIVACY_BADGE}</span>
+</p>

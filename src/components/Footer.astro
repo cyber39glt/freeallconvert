@@ -2,35 +2,41 @@
 import { AUTHOR_HANDLE, REPO_URL, SITE_NAME, SUPPORT_LINKS, THIRD_PARTY } from '../config';
 
 const libraries = THIRD_PARTY.filter((library) => library.main);
-const link = 'underline underline-offset-2 hover:text-indigo-700 dark:hover:text-indigo-300';
+const link = 'underline decoration-line-strong underline-offset-4 hover:text-ink hover:decoration-current';
 ---
 
-<footer class="space-y-3 border-t border-slate-200 px-4 py-6 text-center text-sm text-slate-600 dark:border-slate-800 dark:text-slate-400">
-  <p>{SITE_NAME}: free file tools that run on your device. No signup.</p>
+<footer class="border-t border-line bg-surface text-[13px] text-muted">
+  <div class="container-app flex flex-col gap-6 py-10">
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+      <p>{SITE_NAME}: free file tools that run on your device. No signup.</p>
 
-  <p data-support>
-    Support {SITE_NAME} 💖:{' '}
-    {SUPPORT_LINKS.map((support, index) => (
-      <Fragment>
-        {index > 0 && <span aria-hidden="true"> · </span>}
-        <a class={link} href={support.url} target="_blank" rel="noopener noreferrer">{support.label}</a>
-      </Fragment>
-    ))}
-  </p>
+      <p data-support>
+        Support {SITE_NAME} 💖:{' '}
+        {SUPPORT_LINKS.map((support, index) => (
+          <Fragment>
+            {index > 0 && <span aria-hidden="true"> · </span>}
+            <a class={link} href={support.url} target="_blank" rel="noopener noreferrer">{support.label}</a>
+          </Fragment>
+        ))}
+      </p>
+    </div>
 
-  <nav aria-label="Footer" class="flex flex-wrap justify-center gap-x-4 gap-y-1">
-    <a class={link} href="/privacy">Privacy Policy</a>
-    <a class={link} href={REPO_URL} target="_blank" rel="noopener noreferrer">Built by {AUTHOR_HANDLE}</a>
-  </nav>
+    <div class="flex flex-col justify-between gap-4 border-t border-line pt-6 text-xs sm:flex-row">
+      <nav aria-label="Footer" class="flex shrink-0 flex-wrap gap-x-5 gap-y-2">
+        <a class={link} href="/privacy">Privacy Policy</a>
+        <a class={link} href={REPO_URL} target="_blank" rel="noopener noreferrer">Built by {AUTHOR_HANDLE}</a>
+      </nav>
 
-  <p class="text-xs">
-    Uses open-source software, including{' '}
-    {libraries.map((library, index) => (
-      <Fragment>
-        {index > 0 && (index === libraries.length - 1 ? ' and ' : ', ')}
-        <a class={link} href={library.url} target="_blank" rel="noopener noreferrer">{library.name}</a>
-      </Fragment>
-    ))}.{' '}
-    <a class={link} href="/privacy#licenses">Third-party licenses</a>
-  </p>
+      <p class="sm:text-right">
+        Uses open-source software, including{' '}
+        {libraries.map((library, index) => (
+          <Fragment>
+            {index > 0 && (index === libraries.length - 1 ? ' and ' : ', ')}
+            <a class={link} href={library.url} target="_blank" rel="noopener noreferrer">{library.name}</a>
+          </Fragment>
+        ))}.{' '}
+        <a class={link} href="/privacy#licenses">Third-party licenses</a>
+      </p>
+    </div>
+  </div>
 </footer>

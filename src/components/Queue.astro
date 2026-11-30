@@ -1,0 +1,18 @@
+---
+// The multi-file queue. Rows are added by the tool script.
+interface Props {
+  label: string;
+  ordered?: boolean;
+  follow?: boolean; // Pills show the state of the whole job, not of each file.
+}
+const { label, ordered = false, follow = false } = Astro.props;
+const List = ordered ? 'ol' : 'ul';
+---
+
+<div class="queue-wrap">
+  <div class="queue-head" aria-hidden="true">
+    <span class="eyebrow">File queue</span>
+    <span class="eyebrow">Status and actions</span>
+  </div>
+  <List class="queue" data-list data-follow={follow ? '' : undefined} aria-label={label}></List>
+</div>

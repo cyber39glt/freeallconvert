@@ -1,0 +1,120 @@
+---
+import Icon from './Icon.astro';
+import { SITE_NAME } from '../config';
+import { NAV_GROUPS, TOOL_UI } from '../data/ui';
+import { TOOLS } from '../data/tools';
+
+const groups = NAV_GROUPS.map((group) => ({
+  ...group,
+  tools: TOOLS.filter((tool) => group.categories.includes(tool.category)),
+}));
+const item = 'flex items-center gap-3 rounded-md px-2.5 py-2 text-[13px] font-medium hover:bg-subtle';
+---
+
+<header class="sticky top-0 z-40 border-b border-line bg-canvas/80 backdrop-blur-md">
+  <div class="container-app flex h-16 items-center gap-3">
+    <a href="/" class="flex shrink-0 items-center gap-2.5 text-[15px] font-semibold tracking-tight">
+      <img src="/favicon.svg" alt="" width="26" height="26" />
+      {SITE_NAME}
+    </a>
+
+    <nav aria-label="Tool categories" class="ml-6 hidden items-center gap-1 md:flex">
+      {groups.map((group) => (
+        <div class="relative">
+          <button type="button" class="flex h-9 items-center gap-1 rounded-md px-3 text-[13px] font-medium text-muted hover:bg-subtle hover:text-ink aria-expanded:bg-subtle aria-expanded:text-ink" data-menu-button aria-expanded="false" aria-controls={`menu-${group.hash}`}>
+            {group.label}
+            <Icon name="chevronDown" size={14} />
+          </button>
+          <div id={`menu-${group.hash}`} class="absolute top-11 left-0 w-60 rounded-xl border border-line bg-surface p-1.5" data-menu hidden>
+            {group.tools.map((tool) => (
+              <a href={`/${tool.slug}`} class={item}>
+                <Icon name={TOOL_UI[tool.slug]!.icon} class="text-muted" />
+                {tool.name}
+              </a>
+            ))}
+            <a href={`/#${group.hash}`} class="mt-1 flex items-center justify-between border-t border-line px-2.5 pt-2.5 pb-1 text-xs text-muted hover:text-ink">
+              View category <Icon name="arrowRight" size={13} />
+            </a>
+          </div>
+        </div>
+      ))}
+    </nav>
+
+    <div class="ml-auto flex items-center gap-2">
+      <a href="/privacy" class="inline-flex h-8 items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 text-xs font-medium text-muted hover:text-ink" title="Files are processed in your browser. Read the privacy policy.">
+        <Icon name="lock" size={13} />
+        <span class="sr-only sm:not-sr-only">Local &amp; Private</span>
+      </a>
+      <button type="button" id="theme-toggle" class="btn-icon" aria-pressed="false" aria-label="Dark mode">
+        <Icon name="moon" class="dark:hidden" />
+        <Icon name="sun" class="hidden dark:block" />
+      </button>
+      <button type="button" class="btn-icon md:hidden" data-menu-button aria-expanded="false" aria-controls="menu-mobile" aria-label="Browse tools">
+        <Icon name="menu" />
+      </button>
+    </div>
+  </div>
+
+  <nav id="menu-mobile" aria-label="All tools" class="absolute inset-x-0 top-16 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-line bg-surface px-4 py-3 md:hidden" data-menu hidden>
+    {groups.map((group) => (
+      <div class="py-1.5">
+        <a href={`/#${group.hash}`} class="eyebrow block px-2.5 py-1">{group.label}</a>
+        {group.tools.map((tool) => (
+          <a href={`/${tool.slug}`} class={item}>
+            <Icon name={TOOL_UI[tool.slug]!.icon} class="text-muted" />
+            {tool.name}
+          </a>
+        ))}
+      </div>
+    ))}
+  </nav>
+</header>
+
+<script>
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-menu-button]'));
+  const panelOf = (button: HTMLButtonElement) => document.getElementById(button.getAttribute('aria-controls')!)!;
+
+  /** Opens one menu and closes the others. With no argument, closes them all. */
+  function show(open?: HTMLButtonElement): void {
+    buttons.forEach((button) => {
+      button.setAttribute('aria-expanded', String(button === open));
+      panelOf(button).hidden = button !== open;
+    });
+  }
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => show(button.getAttribute('aria-expanded') === 'true' ? undefined : button));
+    panelOf(button).addEventListener('click', (event) => {
+      if ((event.target as Element).closest('a')) show();
+    });
+  });
+  document.addEventListener('click', (event) => {
+    if (!(event.target as Element).closest('header')) show();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    const open = buttons.find((button) => button.getAttribute('aria-expanded') === 'true');
+    if (open) {
+      show();
+      open.focus();
+    }
+  });
+  // Tabbing out of the header closes whatever is open.
+  document.querySelector('header')!.addEventListener('focusout', (event) => {
+    const next = (event as FocusEvent).relatedTarget as Element | null;
+    if (next && !next.closest('header')) show();
+  });
+
+  const toggle = document.getElementById('theme-toggle')!;
+  const root = document.documentElement;
+  toggle.setAttribute('aria-pressed', String(root.classList.contains('dark')));
+  toggle.addEventListener('click', () => {
+    const dark = root.classList.toggle('dark');
+    toggle.setAttribute('aria-pressed', String(dark));
+    try {
+      localStorage.setItem('theme', dark ? 'dark' : 'light');
+    } catch {
+      // Storage can be blocked. The toggle still works for this page.
+    }
+  });
+</script>

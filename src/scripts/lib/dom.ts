@@ -1,5 +1,11 @@
 // Browser helpers shared by all tools. Text is always set with textContent,
 // so a file name can never be read as HTML.
+import { setPill, sizeText, type PillState } from './queue.ts';
+
+/** Pills in lists marked "data-follow" show what the whole tool is doing. */
+function followingPills(root: ParentNode): NodeListOf<HTMLElement> {
+  return root.querySelectorAll<HTMLElement>('[data-follow] [data-pill]');
+}
 
 export function $<T extends Element = HTMLElement>(root: ParentNode, selector: string): T {
   const node = root.querySelector<T>(selector);
@@ -42,6 +48,10 @@ export function status(root: ParentNode, message: string, kind: 'info' | 'error'
   node.textContent = message;
   node.dataset.kind = kind;
   node.hidden = !message;
+  if (kind === 'info') return;
+  followingPills(root).forEach((item) => {
+    if (item.dataset.state === 'working') setPill(item, kind === 'success' ? 'done' : 'failed');
+  });
 }
 
 export function progress(root: ParentNode, fraction: number | null, label = ''): void {
@@ -82,6 +92,17 @@ export function setupDropzone(root: ParentNode, onFiles: (files: File[]) => void
     if (!input.disabled && files.length) onFiles(input.multiple ? files : files.slice(0, 1));
   });
 
+  // A changed setting means any earlier result no longer matches.
+  for (const type of ['input', 'change']) {
+    root.addEventListener(type, (event) => {
+      if (!(event.target as Element).matches('select, input[type="range"]')) return;
+      followingPills(root).forEach((item) => setPill(item, 'ready'));
+      root.querySelectorAll<HTMLElement>('[data-follow] [data-size]').forEach((badge) => {
+        badge.textContent = sizeText(Number(badge.dataset.size));
+      });
+    });
+  }
+
   // A file dropped outside the box would otherwise replace the page.
   for (const type of ['dragover', 'drop']) {
     window.addEventListener(type, (event) => event.preventDefault());
@@ -90,6 +111,15 @@ export function setupDropzone(root: ParentNode, onFiles: (files: File[]) => void
 
 /** Disables every control in the tool while work is running. */
 export function setBusy(root: ParentNode, busy: boolean): void {
+  followingPills(root).forEach((item) => {
+    if (busy) {
+      item.dataset.before = item.dataset.state;
+      setPill(item, 'working');
+    } else if (item.dataset.state === 'working') {
+      // No result was reported, for example after a ZIP download or a cancel.
+      setPill(item, (item.dataset.before ?? 'ready') as PillState);
+    }
+  });
   root
     .querySelectorAll<HTMLInputElement>('input, select, button:not([data-keep-enabled])')
     .forEach((control) => {

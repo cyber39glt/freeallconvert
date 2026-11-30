@@ -2,6 +2,7 @@ import { canvasToBlob } from '../lib/canvas.ts';
 import { $, downloadLink, el, errorMessage, nextFrame, progress, saveBlob, setBusy, setupDropzone, status } from '../lib/dom.ts';
 import { baseName, formatBytes, isPdf, safeScale } from '../lib/files.ts';
 import { openPdf, pdfErrorMessage } from '../lib/pdfjs.ts';
+import { renderSelected } from '../lib/queue.ts';
 import { makeZip } from '../lib/zip.ts';
 
 export default function init(root: HTMLElement): void {
@@ -25,8 +26,7 @@ export default function init(root: HTMLElement): void {
   }
 
   function render(): void {
-    selected.textContent = file ? `${file.name} (${formatBytes(file.size)})` : '';
-    selected.hidden = !file;
+    renderSelected(selected, file);
     convert.disabled = !file;
     clear.hidden = !file;
   }

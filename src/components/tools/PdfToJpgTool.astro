@@ -4,8 +4,8 @@ import Feedback from '../Feedback.astro';
 ---
 
 <div class="space-y-4" data-tool="pdf-to-jpg">
-  <Dropzone accept="application/pdf,.pdf" label="Drop a PDF here" hint="One PDF at a time." />
-  <p class="file-name" data-selected hidden></p>
+  <Dropzone accept="application/pdf,.pdf" label="Drop a PDF here" formats={['PDF']} hint="One PDF at a time. No fixed size limit; long files depend on device memory." />
+  <ul class="queue" data-selected data-follow aria-label="Selected file" hidden></ul>
   <div class="card grid gap-4 sm:grid-cols-2">
     <label class="field">
       Resolution
@@ -16,14 +16,14 @@ import Feedback from '../Feedback.astro';
       </select>
     </label>
     <label class="field">
-      <span>JPG quality: <output data-quality-value>90%</output></span>
-      <input type="range" min="10" max="100" value="90" class="w-full accent-indigo-600" data-quality />
+      <span>JPG quality: <output data-quality-value class="font-mono">90%</output></span>
+      <input type="range" min="10" max="100" value="90" class="h-10 w-full" data-quality />
     </label>
   </div>
-  <div class="flex flex-wrap gap-3">
+  <div class="flex flex-wrap items-center gap-2">
     <button type="button" class="btn-primary" data-convert disabled>Convert to JPG</button>
     <button type="button" class="btn-primary" data-zip hidden>Download All as ZIP</button>
-    <button type="button" class="btn-ghost" data-clear hidden>Clear</button>
+    <button type="button" class="btn-ghost h-10!" data-clear hidden>Clear</button>
   </div>
   <Feedback />
   <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3" data-grid aria-label="Rendered pages"></ul>

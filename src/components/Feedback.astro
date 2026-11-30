@@ -2,11 +2,11 @@
 // Progress bar and status message, shared by every tool.
 ---
 
-<div data-progress hidden>
-  <div class="mb-1 flex justify-between gap-3 text-sm">
+<div data-progress class="card py-4" hidden>
+  <div class="mb-2.5 flex justify-between gap-3 text-[13px]">
     <span data-progress-label></span>
-    <span data-progress-percent class="tabular-nums"></span>
+    <span data-progress-percent class="font-mono text-xs text-muted tabular-nums"></span>
   </div>
-  <progress class="h-3 w-full accent-indigo-600" max="100" value="0"></progress>
+  <progress max="100" value="0"></progress>
 </div>
 <p data-status class="status" role="status" aria-live="polite" hidden></p>

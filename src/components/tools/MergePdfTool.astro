@@ -1,14 +1,15 @@
 ---
 import Dropzone from '../Dropzone.astro';
 import Feedback from '../Feedback.astro';
+import Queue from '../Queue.astro';
 ---
 
 <div class="space-y-4" data-tool="merge-pdf">
-  <Dropzone accept="application/pdf,.pdf" multiple label="Drop PDF files here" hint="Add two or more PDFs." />
-  <ol class="space-y-2" data-list aria-label="PDF files in merge order"></ol>
-  <div class="flex flex-wrap gap-3">
+  <Dropzone accept="application/pdf,.pdf" multiple label="Drop PDF files here" formats={['PDF']} hint="Add two or more. No fixed size limit; large files depend on device memory." />
+  <Queue label="PDF files in merge order" ordered follow />
+  <div class="flex flex-wrap items-center gap-2">
     <button type="button" class="btn-primary" data-convert disabled>Merge PDF</button>
-    <button type="button" class="btn-ghost" data-clear hidden>Clear all</button>
+    <button type="button" class="btn-ghost h-10!" data-clear hidden>Clear all</button>
   </div>
   <Feedback />
 </div>

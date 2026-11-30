@@ -1,10 +1,12 @@
 import { reencodeImage } from '../lib/canvas.ts';
-import { $, button, downloadLink, el, errorMessage, nextFrame, progress, saveBlob, setBusy, setupDropzone, status } from '../lib/dom.ts';
-import { baseName, compressedType, EXTENSIONS, formatBytes, imageTypeOf, sizeChange, uniqueName, type ImageType } from '../lib/files.ts';
+import { $, button, downloadLink, errorMessage, nextFrame, progress, saveBlob, setBusy, setupDropzone, status } from '../lib/dom.ts';
+import { baseName, compressedType, EXTENSIONS, imageTypeOf, sizeChange, uniqueName, type ImageType } from '../lib/files.ts';
+import { queueRow, setPill } from '../lib/queue.ts';
 import { makeZip } from '../lib/zip.ts';
 
 interface Item {
   file: File;
+  preview: string; // Object URL of the original, used as its thumbnail.
   result?: { blob: Blob; name: string; url: string };
   error?: string;
 }
@@ -29,34 +31,26 @@ export default function init(root: HTMLElement): void {
 
   function render(): void {
     list.replaceChildren(
-      ...items.map((item) => {
-        let detail = formatBytes(item.file.size);
-        if (item.result) {
-          detail += ` → ${formatBytes(item.result.blob.size)}`;
-          if (compress) detail += ` (${sizeChange(item.file.size, item.result.blob.size)})`;
-        }
-        if (item.error) detail = item.error;
-        const actions = el('div', { className: 'row-actions' });
-        if (item.result) actions.append(downloadLink(item.result.url, item.result.name));
-        actions.append(
-          button('Remove', () => {
-            release(item);
-            items = items.filter((other) => other !== item);
-            render();
-          }),
-        );
-        return el(
-          'li',
-          { className: 'file-row' },
-          el(
-            'div',
-            { className: 'min-w-0' },
-            el('p', { className: 'file-name', textContent: item.result?.name ?? item.file.name }),
-            el('p', { className: item.error ? 'file-error' : 'file-detail', textContent: detail }),
-          ),
-          actions,
-        );
-      }),
+      ...items.map((item) =>
+        queueRow({
+          name: item.result?.name ?? item.file.name,
+          size: item.file.size,
+          outputSize: item.result?.blob.size,
+          state: item.result ? 'done' : item.error ? 'failed' : 'ready',
+          note: item.result && compress ? sizeChange(item.file.size, item.result.blob.size) : undefined,
+          error: item.error,
+          preview: item.preview,
+          actions: [
+            ...(item.result ? [downloadLink(item.result.url, item.result.name)] : []),
+            button('Remove', () => {
+              release(item);
+              URL.revokeObjectURL(item.preview);
+              items = items.filter((other) => other !== item);
+              render();
+            }),
+          ],
+        }),
+      ),
     );
     convert.disabled = items.length === 0;
     clear.hidden = items.length === 0;
@@ -79,7 +73,7 @@ export default function init(root: HTMLElement): void {
 
   setupDropzone(root, (files) => {
     const accepted = files.filter((file) => imageTypeOf(file));
-    items.push(...accepted.map((file) => ({ file })));
+    items.push(...accepted.map((file) => ({ file, preview: URL.createObjectURL(file) })));
     const skipped = files.length - accepted.length;
     status(root, skipped ? `Skipped ${skipped} file(s). Only JPG, PNG and WebP images work here.` : '', 'error');
     render();
@@ -102,6 +96,9 @@ export default function init(root: HTMLElement): void {
     setBusy(root, true);
     for (const [index, item] of items.entries()) {
       progress(root, index / items.length, `Converting ${index + 1} of ${items.length}`);
+      // Only the pill is updated here. Redrawing the list would re-enable its buttons.
+      const rowPill = list.children[index]!.querySelector<HTMLElement>('[data-pill]')!;
+      setPill(rowPill, 'working');
       await nextFrame();
       try {
         const type =
@@ -112,6 +109,7 @@ export default function init(root: HTMLElement): void {
       } catch (error) {
         item.error = errorMessage(error);
       }
+      setPill(rowPill, item.result ? 'done' : 'failed');
     }
     progress(root, null);
     setBusy(root, false);
@@ -143,7 +141,10 @@ export default function init(root: HTMLElement): void {
   });
 
   clear.addEventListener('click', () => {
-    items.forEach(release);
+    items.forEach((item) => {
+      release(item);
+      URL.revokeObjectURL(item.preview);
+    });
     items = [];
     status(root, '');
     render();

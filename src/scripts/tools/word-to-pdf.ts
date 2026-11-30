@@ -3,6 +3,7 @@ import { jsPDF } from 'jspdf';
 import mammoth from 'mammoth';
 import { $, errorMessage, nextFrame, progress, saveBlob, setBusy, setupDropzone, status } from '../lib/dom.ts';
 import { baseName, extensionOf, formatBytes } from '../lib/files.ts';
+import { renderSelected, setOutputSize } from '../lib/queue.ts';
 import { createFrame, paginate, PAPER_SIZES, sanitize, type Paper } from '../lib/word-pages.ts';
 
 const MAX_FILE = 50 * 1024 * 1024;
@@ -22,8 +23,7 @@ export default function init(root: HTMLElement): void {
   const sizer = $(root, '[data-preview-sizer]');
 
   function render(): void {
-    selected.textContent = file ? `${file.name} (${formatBytes(file.size)})` : '';
-    selected.hidden = !file;
+    renderSelected(selected, file);
     download.disabled = pages.length === 0;
     clear.hidden = !file;
     previewSection.hidden = !file;
@@ -152,6 +152,7 @@ export default function init(root: HTMLElement): void {
       }
       const blob = pdf.output('blob');
       saveBlob(blob, `${baseName(source.name)}.pdf`);
+      setOutputSize(root, blob.size);
       status(root, `Created a ${count}-page PDF (${formatBytes(blob.size)}). Your download has started.`, 'success');
     } catch (error) {
       status(root, `Could not create the PDF: ${errorMessage(error)}`, 'error');

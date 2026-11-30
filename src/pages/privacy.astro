@@ -1,19 +1,23 @@
 ---
 import Base from '../layouts/Base.astro';
+import AdSlot from '../components/AdSlot.astro';
+import LocalBadge from '../components/LocalBadge.astro';
 import { REPO_URL, SITE_NAME, THIRD_PARTY } from '../config';
 
 // Update this date whenever the policy changes, for example when ads are added.
 const UPDATED = { iso: '2026-11-30', text: '30 November 2026' };
 const title = `Privacy Policy | ${SITE_NAME}`;
 const description = `How ${SITE_NAME} handles your data: files are processed in your browser and never uploaded. Learn about cookies, ads, analytics and your choices.`;
-const link = 'text-indigo-700 underline underline-offset-2 dark:text-indigo-300';
+const link = 'text-link';
 ---
 
 <Base title={title} description={description} path="/privacy">
-  <article class="space-y-8 leading-relaxed [&_h2]:mb-2 [&_h2]:text-xl [&_h2]:font-bold [&_li]:mt-1 [&_p+p]:mt-3 [&_ul]:mt-2 [&_ul]:list-disc [&_ul]:pl-6">
+  <div class="container-app grid items-start gap-10 py-12 lg:grid-cols-[minmax(0,65fr)_minmax(0,35fr)]">
+  <article class="min-w-0 space-y-10 text-[15px] leading-relaxed [&_h2]:mb-3 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:tracking-tight [&_li]:mt-1.5 [&_p]:text-muted [&_li]:text-muted [&_p+p]:mt-3 [&_ul]:mt-2 [&_ul]:list-disc [&_ul]:pl-5">
     <header>
-      <h1 class="text-3xl font-bold tracking-tight">Privacy Policy</h1>
-      <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Last updated: <time datetime={UPDATED.iso}>{UPDATED.text}</time></p>
+      <h1 class="text-3xl font-bold tracking-[-0.02em]">Privacy Policy</h1>
+      <p class="mt-2 text-sm">Last updated: <time datetime={UPDATED.iso}>{UPDATED.text}</time></p>
+      <LocalBadge class="mt-4" />
     </header>
 
     <section>
@@ -29,6 +33,11 @@ const link = 'text-indigo-700 underline underline-offset-2 dark:text-indigo-300'
       <h2>Your files</h2>
       <p>All file conversions happen 100% locally in your web browser. The images, PDFs, Word documents, videos and audio you choose are read and processed on your device, with zero server uploads. We do not receive, store or view them or the converted results, and we do not send them to advertising or analytics providers.</p>
       <p>To run the tools, your browser downloads program files from this website, such as the video converter. This brings code to your device. It does not send your files anywhere.</p>
+    </section>
+
+    <section>
+      <h2>Fonts</h2>
+      <p>This site loads its fonts, Inter and JetBrains Mono, from Google Fonts. When a page loads, your browser requests them from Google's servers (fonts.googleapis.com and fonts.gstatic.com). Google therefore receives technical information such as your IP address and browser type. Your files are not part of these requests. See <a class={link} href="https://developers.google.com/fonts/faq/privacy" target="_blank" rel="noopener noreferrer">Google Fonts privacy information</a>.</p>
     </section>
 
     <section>
@@ -89,4 +98,8 @@ const link = 'text-indigo-700 underline underline-offset-2 dark:text-indigo-300'
       <p>The video tools include an FFmpeg engine licensed under GPL-2.0-or-later. See its <a class={link} href="/ffmpeg/NOTICE.txt">license notice and source link</a>. This list shows the main libraries. Other packages they depend on have their own licenses.</p>
     </section>
   </article>
+  <aside aria-label="Advertisement" class="lg:sticky lg:top-20">
+    <AdSlot position="sidebar" />
+  </aside>
+  </div>
 </Base>

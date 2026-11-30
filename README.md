@@ -135,6 +135,14 @@ some countries. The other libraries have their own, more permissive licenses.
 
 ## Change or add things
 
+- **Colors and component styles:** the design tokens at the top of
+  `src/styles/global.css` define the light and dark themes. Light is the default.
+- **Icons, card taglines, format badges and spec cards:** `src/data/icons.ts`
+  and `src/data/ui.ts`
+- **Fonts:** Inter and JetBrains Mono load from Google Fonts in
+  `src/layouts/Base.astro`. This is the site's only request to another website,
+  and `/privacy` discloses it. If you change or self-host the fonts, update that
+  page. Rules in some places, including the EU, may favor self-hosting.
 - **Site name, badge, support links and credits:** `src/config.ts`
 - **Tool titles, descriptions, steps and FAQs:** `src/data/tools.ts`. The
   homepage, tool pages and sitemap are built from this list.

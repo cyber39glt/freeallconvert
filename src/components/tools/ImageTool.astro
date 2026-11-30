@@ -1,6 +1,7 @@
 ---
 import Dropzone from '../Dropzone.astro';
 import Feedback from '../Feedback.astro';
+import Queue from '../Queue.astro';
 import type { Tool } from '../../data/tools';
 
 interface Props {
@@ -23,7 +24,7 @@ const quality = tool.compress ? 70 : 82;
 ---
 
 <div class="space-y-4" data-tool="image" data-compress={tool.compress ? 'true' : undefined}>
-  <Dropzone accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple label="Drop images here" hint="JPG, PNG or WebP. Add as many as you like." />
+  <Dropzone accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple label="Drop images here" formats={['JPG', 'PNG', 'WEBP']} hint="Add as many as you like. No fixed size limit; very large images depend on device memory." />
   <div class="card grid gap-4 sm:grid-cols-2">
     <label class="field">
       {tool.compress ? 'Output format' : 'Convert to'}
@@ -32,17 +33,17 @@ const quality = tool.compress ? 70 : 82;
       </select>
     </label>
     <label class="field">
-      <span>Quality: <output data-quality-value>{quality}%</output></span>
-      <input type="range" min="10" max="100" value={quality} class="w-full accent-indigo-600" data-quality />
-      <span class="text-xs font-normal" data-quality-note hidden>PNG is lossless, so the quality slider does not apply.</span>
+      <span>Quality: <output data-quality-value class="font-mono">{quality}%</output></span>
+      <input type="range" min="10" max="100" value={quality} class="h-10 w-full" data-quality />
+      <span class="text-xs font-normal text-muted" data-quality-note hidden>PNG is lossless, so the quality slider does not apply.</span>
     </label>
-    <p class="text-xs text-slate-600 sm:col-span-2 dark:text-slate-400">EXIF metadata, such as GPS location and camera details, is always removed.</p>
+    <p class="border-t border-line pt-3 text-xs text-muted sm:col-span-2">EXIF metadata, such as GPS location and camera details, is always removed.</p>
   </div>
-  <ul class="space-y-2" data-list aria-label="Selected images"></ul>
-  <div class="flex flex-wrap gap-3">
+  <Queue label="Selected images" />
+  <div class="flex flex-wrap items-center gap-2">
     <button type="button" class="btn-primary" data-convert disabled>{tool.compress ? 'Compress' : 'Convert'}</button>
     <button type="button" class="btn-primary" data-zip hidden>Download All as ZIP</button>
-    <button type="button" class="btn-ghost" data-clear hidden>Clear all</button>
+    <button type="button" class="btn-ghost h-10!" data-clear hidden>Clear all</button>
   </div>
   <Feedback />
 </div>
