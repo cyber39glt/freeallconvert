@@ -1,0 +1,29 @@
+---
+import Dropzone from '../Dropzone.astro';
+import Feedback from '../Feedback.astro';
+import Queue from '../Queue.astro';
+---
+
+<div class="space-y-4" data-tool="heic">
+  <Dropzone accept=".heic,.heif,image/heic,image/heif" multiple label="Drop HEIC photos here" formats={['HEIC', 'HEIF']} hint="Add as many as you like. No fixed size limit; large batches depend on device memory." />
+  <div class="card grid gap-4 sm:grid-cols-2">
+    <label class="field">
+      Convert to
+      <select class="select" data-format>
+        <option value="image/jpeg" selected>JPG</option>
+        <option value="image/png">PNG</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>Quality: <output data-quality-value class="font-mono">90%</output></span>
+      <input type="range" min="10" max="100" value="90" class="h-10 w-full" data-quality />
+    </label>
+  </div>
+  <Queue label="Selected photos" />
+  <div class="flex flex-wrap items-center gap-2">
+    <button type="button" class="btn-primary" data-convert disabled>Convert photos</button>
+    <button type="button" class="btn-primary" data-zip hidden>Download All as ZIP</button>
+    <button type="button" class="btn-ghost h-10!" data-clear hidden>Clear all</button>
+  </div>
+  <Feedback />
+</div>

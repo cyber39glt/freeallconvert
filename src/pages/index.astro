@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import AdSlot from '../components/AdSlot.astro';
 import Icon from '../components/Icon.astro';
 import LocalBadge from '../components/LocalBadge.astro';
+import SmartDrop from '../components/SmartDrop.astro';
 import { SITE_NAME } from '../config';
 import { CATEGORIES, TOOLS } from '../data/tools';
 import { CATEGORY_UI, TOOL_UI } from '../data/ui';
@@ -22,7 +23,9 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
       Image, PDF, Word, video and audio tools that run on your own device. Free, with no account and no waiting in an upload queue.
     </p>
 
-    <div class="mx-auto mt-9 max-w-xl">
+    <SmartDrop />
+
+    <div class="mx-auto mt-6 max-w-xl">
       <label class="flex h-13 items-center gap-3 rounded-xl border border-line-strong bg-surface px-4 transition-colors focus-within:border-accent focus-within:ring-3 focus-within:ring-accent/15">
         <Icon name="search" size={18} class="shrink-0 text-muted" />
         <span class="sr-only">Search tools</span>

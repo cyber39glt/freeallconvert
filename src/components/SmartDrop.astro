@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+---
+
+<div id="smart-drop" class="mx-auto mt-9 max-w-xl">
+  <label class="dropzone py-7!" data-dropzone>
+    <span class="dropzone-icon"><Icon name="upload" size={22} /></span>
+    <span class="mt-3 text-base font-semibold tracking-tight">Drop any file to see what you can do with it</span>
+    <span class="mt-1 text-[13px] text-muted">or click to choose. The file type is detected on your device.</span>
+    <span class="mt-4 flex flex-wrap justify-center gap-1.5">
+      {['JPG', 'PNG', 'WEBP', 'HEIC', 'PDF', 'DOCX', 'VIDEO'].map((format) => <span class="format-pill">{format}</span>)}
+    </span>
+    <input type="file" class="sr-only" multiple disabled />
+  </label>
+
+  <div class="mt-3 text-left" data-smart-panel hidden>
+    <div class="mb-2 flex items-center justify-between gap-3">
+      <p class="text-[13px] font-medium" data-smart-summary role="status" aria-live="polite"></p>
+      <button type="button" class="btn-ghost" data-smart-clear>Clear</button>
+    </div>
+    <ul class="queue" data-smart-files aria-label="Dropped files"></ul>
+    <ul class="mt-3 flex flex-wrap gap-2" data-smart-actions aria-label="Available conversions"></ul>
+  </div>
+  <p data-status class="status mt-3 text-left" role="status" aria-live="polite" hidden></p>
+</div>
+
+<script>
+  import init from '../scripts/smart-drop.ts';
+  init(document.getElementById('smart-drop')!);
+</script>

@@ -33,7 +33,7 @@ await shot('home-light-full', { fullPage: true });
 
 await page.keyboard.press('Control+k');
 check(await page.evaluate(() => document.activeElement.id === 'tool-search'), 'Ctrl+K focuses search');
-for (const [key, count] of [['images', 5], ['pdf', 3], ['docs', 2], ['media', 2], ['all', 12]]) {
+for (const [key, count] of [['images', 8], ['pdf', 5], ['docs', 2], ['media', 2], ['all', 17]]) {
   await page.click(`[data-filter="${key}"]`);
   const n = await visibleCards();
   check(n === count && (await page.getAttribute(`[data-filter="${key}"]`, 'aria-pressed')) === 'true', `filter pill "${key}" shows ${count}`, `got ${n}`);
@@ -47,7 +47,7 @@ await page.waitForURL(`${BASE}/merge-pdf`);
 check(true, 'Enter opens the first result');
 
 await page.click('header button:has-text("PDF & Docs")');
-check((await isOpen('menu-pdf')) && (await page.locator('#menu-pdf a').count()) === 6, 'header dropdown lists PDF and Word tools');
+check((await isOpen('menu-pdf')) && (await page.locator('#menu-pdf a').count()) === 8, 'header dropdown lists PDF and Word tools');
 await shot('dropdown');
 await page.keyboard.press('Escape');
 check(!(await isOpen('menu-pdf')), 'Escape closes the dropdown');

@@ -1,0 +1,29 @@
+---
+import Dropzone from '../Dropzone.astro';
+import Feedback from '../Feedback.astro';
+import Queue from '../Queue.astro';
+---
+
+<div class="space-y-4" data-tool="resize-image">
+  <Dropzone accept="image/jpeg,image/png,.jpg,.jpeg,.png" multiple label="Drop images here" formats={['JPG', 'PNG']} hint="Add as many as you like. Results are saved as JPG." />
+  <div class="card grid gap-4 sm:grid-cols-2">
+    <label class="field">
+      Maximum file size
+      <select class="select" data-target>
+        <option value="20">20 KB</option>
+        <option value="50" selected>50 KB</option>
+        <option value="100">100 KB</option>
+      </select>
+    </label>
+    <p class="text-xs leading-relaxed text-muted">
+      Quality is lowered first. If that is not enough, the width and height are reduced too. Photo metadata is removed and transparent areas turn white.
+    </p>
+  </div>
+  <Queue label="Selected images" />
+  <div class="flex flex-wrap items-center gap-2">
+    <button type="button" class="btn-primary" data-convert disabled>Resize images</button>
+    <button type="button" class="btn-primary" data-zip hidden>Download All as ZIP</button>
+    <button type="button" class="btn-ghost h-10!" data-clear hidden>Clear all</button>
+  </div>
+  <Feedback />
+</div>

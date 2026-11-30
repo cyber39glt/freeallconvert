@@ -1,3 +1,5 @@
+import { takeHandoff } from './lib/handoff.ts';
+
 // Each tool's code (and its libraries) is only downloaded on pages that use it.
 const loaders = {
   image: () => import('./tools/image-converter.ts'),
@@ -7,6 +9,10 @@ const loaders = {
   'word-to-pdf': () => import('./tools/word-to-pdf.ts'),
   'pdf-to-word': () => import('./tools/pdf-to-word.ts'),
   media: () => import('./tools/media-converter.ts'),
+  'compress-pdf': () => import('./tools/compress-pdf.ts'),
+  'resize-image': () => import('./tools/resize-image.ts'),
+  passport: () => import('./tools/passport-photo.ts'),
+  heic: () => import('./tools/heic-to-jpg.ts'),
 };
 
 const root = document.querySelector<HTMLElement>('[data-tool]');
@@ -16,6 +22,12 @@ if (root) {
       module.default(root);
       root.querySelector<HTMLInputElement>('input[type="file"]')!.disabled = false;
       root.dataset.ready = 'true';
+      // Files chosen on the homepage, if this visit came from there.
+      takeHandoff(location.pathname.replace(/^\/|\/$|\.html$/g, ''))
+        .then((files) => {
+          if (files.length) root.querySelector('[data-dropzone]')!.dispatchEvent(new CustomEvent('handoff', { detail: files }));
+        })
+        .catch(() => {}); // Storage may be blocked. The dropzone still works.
     })
     .catch((error) => {
       console.error(error);

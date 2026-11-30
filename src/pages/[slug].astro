@@ -10,6 +10,10 @@ import PdfToJpgTool from '../components/tools/PdfToJpgTool.astro';
 import MediaTool from '../components/tools/MediaTool.astro';
 import WordToPdfTool from '../components/tools/WordToPdfTool.astro';
 import PdfToWordTool from '../components/tools/PdfToWordTool.astro';
+import CompressPdfTool from '../components/tools/CompressPdfTool.astro';
+import ResizeImageTool from '../components/tools/ResizeImageTool.astro';
+import PassportTool from '../components/tools/PassportTool.astro';
+import HeicTool from '../components/tools/HeicTool.astro';
 import { SITE_NAME } from '../config';
 import { RELATED, TOOLS, type Tool } from '../data/tools';
 import { CATEGORY_UI, TOOL_UI } from '../data/ui';
@@ -90,6 +94,10 @@ const specs = [
         {tool.kind === 'word-to-pdf' && <WordToPdfTool />}
         {tool.kind === 'pdf-to-word' && <PdfToWordTool />}
         {tool.kind === 'media' && <MediaTool tool={tool} />}
+        {tool.kind === 'compress-pdf' && <CompressPdfTool tool={tool} />}
+        {tool.kind === 'resize-image' && <ResizeImageTool />}
+        {tool.kind === 'passport' && <PassportTool />}
+        {tool.kind === 'heic' && <HeicTool />}
       </div>
 
       <aside aria-label="Tool details and advertisement" class="space-y-4">

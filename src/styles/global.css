@@ -109,6 +109,8 @@
   .dropzone-icon { @apply flex size-12 items-center justify-center rounded-xl border border-line bg-canvas text-accent-text transition-transform duration-150; }
   .dropzone:hover .dropzone-icon, .dropzone[data-over='true'] .dropzone-icon { @apply -translate-y-0.5; }
 
+  .action-pill { @apply inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 text-[13px] font-medium text-ink transition-colors hover:border-accent hover:text-accent-text; }
+
   /* ---------- File queue ---------- */
   .queue { @apply divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface; }
   .queue:not(:has(li)) { display: none; }

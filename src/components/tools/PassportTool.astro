@@ -1,0 +1,55 @@
+---
+import Dropzone from '../Dropzone.astro';
+import Feedback from '../Feedback.astro';
+import { PASSPORT_PRESETS } from '../../scripts/lib/targets.ts';
+
+const sliders = [
+  { label: 'Zoom', attribute: 'data-zoom', min: 100, max: 300, value: 100 },
+  // "any" allows fractions, so small drag movements are not rounded away.
+  { label: 'Move left or right', attribute: 'data-pan-x', min: 0, max: 100, value: 50, step: 'any' },
+  { label: 'Move up or down', attribute: 'data-pan-y', min: 0, max: 100, value: 50, step: 'any' },
+];
+---
+
+<div class="space-y-4" data-tool="passport">
+  <Dropzone accept="image/jpeg,image/png,.jpg,.jpeg,.png" label="Drop a photo here" formats={['JPG', 'PNG']} hint="One photo of one person. A large, sharp original works best." />
+  <ul class="queue" data-selected data-follow aria-label="Selected file" hidden></ul>
+  <div class="card grid gap-4 sm:grid-cols-2">
+    <label class="field">
+      Photo size
+      <select class="select" data-preset>
+        {Object.entries(PASSPORT_PRESETS).map(([key, preset]) => <option value={key}>{preset.label}</option>)}
+      </select>
+    </label>
+    <label class="field">
+      Maximum file size
+      <select class="select" data-target>
+        <option value="0" selected>No limit (best quality)</option>
+        <option value="20">20 KB</option>
+        <option value="50">50 KB</option>
+        <option value="100">100 KB</option>
+      </select>
+    </label>
+  </div>
+  <div class="card grid items-start gap-5 sm:grid-cols-[220px_1fr]" data-editor hidden>
+    <canvas data-crop-preview class="mx-auto w-full max-w-[220px] cursor-move touch-none rounded-md border border-line-strong" role="img" aria-label="Crop preview. Drag to move, or use the sliders."></canvas>
+    <div class="space-y-4">
+      {sliders.map((slider) => (
+        <label class="field">
+          {slider.label}
+          <input type="range" min={slider.min} max={slider.max} step={slider.step} value={slider.value} class="h-6 w-full" {...{ [slider.attribute]: true }} />
+        </label>
+      ))}
+      <p class="text-xs leading-relaxed text-muted" data-size-note></p>
+    </div>
+  </div>
+  <p class="notice">
+    This tool sets the <strong>size</strong> only. It does not check or change the background, head position, expression or lighting. Check the official photo rules for your application.
+  </p>
+  <div class="flex flex-wrap items-center gap-2">
+    <button type="button" class="btn-primary" data-convert disabled>Create passport photo</button>
+    <button type="button" class="btn-ghost h-10!" data-clear hidden>Clear</button>
+  </div>
+  <Feedback />
+  <div class="flex flex-col items-start gap-3" data-result></div>
+</div>

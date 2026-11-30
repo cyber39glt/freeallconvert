@@ -6,6 +6,8 @@ Tailwind CSS site with no backend, no accounts and no file uploads.
 | Tools | Pages | Library |
 |---|---|---|
 | Images | `/image-compressor`, `/image-converter`, `/webp-to-png`, `/jpg-to-webp`, `/png-to-jpg` | Canvas API, JSZip |
+| Exact limits and HEIC | `/resize-image-to-50kb`, `/passport-photo-resizer`, `/heic-to-jpg` | Canvas API, heic2any |
+| PDF size targets | `/compress-pdf-to-100kb`, `/compress-pdf-to-200kb` | pdf.js, pdf-lib |
 | PDF | `/merge-pdf`, `/images-to-pdf`, `/pdf-to-jpg` | pdf-lib, pdf.js |
 | Documents | `/word-to-pdf`, `/pdf-to-word` | mammoth, DOMPurify, html2canvas, jsPDF, pdf.js, docx |
 | Video and audio | `/mp4-to-mp3`, `/video-converter` | ffmpeg.wasm |
@@ -102,6 +104,25 @@ index.
 - Images, tables, columns, fonts and exact layout are not recreated.
 - Scanned PDFs need OCR, which is not included.
 
+## Size targets, HEIC and the homepage dropzone
+
+- **KB means 1,000 bytes** in these tools, so results also pass forms that count
+  1,024. Results are at or under the target, not exactly equal to it.
+- **Compress PDF** first tries a lossless re-save. If that is not enough, pages
+  become JPG images: text, links, forms and signatures are lost. Many PDFs
+  cannot reach 100KB. The tool says so and never labels a larger file as success.
+  Making pages into images is limited to 60 pages.
+- **Passport Photo Resizer** sets size and print resolution (300 DPI) only. It
+  does not check any official photo rule.
+- **HEIC:** Safari decodes HEIC itself. Other browsers use `heic2any` 0.0.4,
+  which was last published in 2023 and may not read newer HEIC variants. Its
+  background worker can stop responding after some files, such as 10-bit
+  photos, so `src/scripts/lib/heic.ts` gives every photo a fresh worker. Keep
+  the repeat-conversion test if you change this.
+- **Homepage dropzone:** file types are detected from the first bytes and name.
+  Choosing an action passes the files to the tool page through IndexedDB, in the
+  visitor's own browser, and deletes them when the tool reads them.
+
 ## How video conversion works
 
 - **Split engine file.** Cloudflare Pages rejects files over 25 MiB, and the
@@ -146,7 +167,9 @@ The video tools ship `@ffmpeg/core`, which is licensed **GPL-2.0-or-later**.
 You are distributing it when you host this site. The build adds a notice with
 the source link at `/ffmpeg/NOTICE.txt`; keep it, and check that you can meet
 the license terms. Some video and audio codecs may also be covered by patents in
-some countries. The other libraries have their own, more permissive licenses.
+some countries. HEIC conversion uses `heic2any` (MIT), which has the `libheif`
+decoder (LGPL-3.0) built in; check those terms too. HEIC may also involve
+codec patents. Other libraries have their own licenses.
 
 ## Change or add things
 

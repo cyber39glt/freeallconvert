@@ -17,6 +17,8 @@ export const THIRD_PARTY = [
   { name: 'pdf-lib', use: 'merging and creating PDFs', license: 'MIT', url: 'https://github.com/Hopding/pdf-lib', main: true },
   { name: 'PDF.js', use: 'reading and displaying PDFs', license: 'Apache-2.0', url: 'https://github.com/mozilla/pdf.js', main: true },
   { name: 'Mammoth', use: 'reading Word files', license: 'BSD-2-Clause', url: 'https://github.com/mwilliamson/mammoth.js', main: true },
+  { name: 'heic2any', use: 'converting HEIC photos (JavaScript wrapper)', license: 'MIT', url: 'https://github.com/alexcorvi/heic2any', main: false },
+  { name: 'libheif', use: 'the HEIC decoder built into heic2any', license: 'LGPL-3.0', url: 'https://github.com/strukturag/libheif', main: false },
   { name: 'docx', use: 'creating Word files', license: 'MIT', url: 'https://github.com/dolanmiu/docx', main: false },
   { name: 'jsPDF', use: 'creating PDFs from Word files', license: 'MIT', url: 'https://github.com/parallax/jsPDF', main: false },
   { name: 'html2canvas', use: 'drawing document pages', license: 'MIT', url: 'https://github.com/niklasvh/html2canvas', main: false },

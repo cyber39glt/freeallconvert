@@ -92,6 +92,12 @@ export function setupDropzone(root: ParentNode, onFiles: (files: File[]) => void
     if (!input.disabled && files.length) onFiles(input.multiple ? files : files.slice(0, 1));
   });
 
+  // Files passed on from the homepage arrive as an event.
+  zone.addEventListener('handoff', (event) => {
+    const files = (event as CustomEvent<File[]>).detail;
+    onFiles(input.multiple ? files : files.slice(0, 1));
+  });
+
   // A changed setting means any earlier result no longer matches.
   for (const type of ['input', 'change']) {
     root.addEventListener(type, (event) => {

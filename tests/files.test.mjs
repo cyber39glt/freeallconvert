@@ -77,7 +77,7 @@ test('ffmpeg arguments', () => {
 test('every tool page has unique SEO text', () => {
   assert.deepEqual(
     TOOLS.map((t) => t.slug).sort(),
-    ['image-compressor', 'image-converter', 'images-to-pdf', 'jpg-to-webp', 'merge-pdf', 'mp4-to-mp3', 'pdf-to-jpg', 'pdf-to-word', 'png-to-jpg', 'video-converter', 'webp-to-png', 'word-to-pdf'],
+    ['compress-pdf-to-100kb', 'compress-pdf-to-200kb', 'heic-to-jpg', 'image-compressor', 'image-converter', 'images-to-pdf', 'jpg-to-webp', 'merge-pdf', 'mp4-to-mp3', 'passport-photo-resizer', 'pdf-to-jpg', 'pdf-to-word', 'png-to-jpg', 'resize-image-to-50kb', 'video-converter', 'webp-to-png', 'word-to-pdf'],
   );
   for (const key of ['slug', 'title', 'description', 'name']) {
     assert.equal(new Set(TOOLS.map((t) => t[key])).size, TOOLS.length, `${key} must be unique`);
@@ -96,7 +96,9 @@ test('headings match the page names exactly', () => {
     'image-compressor': 'Image Compressor', 'image-converter': 'Image Converter', 'webp-to-png': 'WebP to PNG',
     'jpg-to-webp': 'JPG to WebP', 'png-to-jpg': 'PNG to JPG', 'merge-pdf': 'Merge PDF', 'images-to-pdf': 'Images to PDF',
     'pdf-to-jpg': 'PDF to JPG', 'word-to-pdf': 'Word to PDF', 'pdf-to-word': 'PDF to Word', 'mp4-to-mp3': 'MP4 to MP3',
-    'video-converter': 'Video Converter',
+    'video-converter': 'Video Converter', 'compress-pdf-to-100kb': 'Compress PDF to 100KB',
+    'compress-pdf-to-200kb': 'Compress PDF to 200KB', 'resize-image-to-50kb': 'Resize Image to 50KB',
+    'passport-photo-resizer': 'Passport Photo Resizer', 'heic-to-jpg': 'HEIC to JPG',
   });
 });
 

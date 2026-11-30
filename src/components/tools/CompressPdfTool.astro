@@ -1,0 +1,24 @@
+---
+import Dropzone from '../Dropzone.astro';
+import Feedback from '../Feedback.astro';
+import type { Tool } from '../../data/tools';
+
+interface Props {
+  tool: Tool;
+}
+const { tool } = Astro.props;
+---
+
+<div class="space-y-4" data-tool="compress-pdf" data-target-kb={tool.targetKb}>
+  <Dropzone accept="application/pdf,.pdf" label="Drop a PDF here" formats={['PDF']} hint={`One PDF. Target: ${tool.targetKb}KB or less. Up to 60 pages if pages must become images.`} />
+  <ul class="queue" data-selected data-follow aria-label="Selected file" hidden></ul>
+  <p class="notice">
+    If a simple re-save is not enough, pages are turned into <strong>images</strong>. Text can then no longer be selected or searched, and links, forms and digital signatures stop working. Keep your original.
+  </p>
+  <div class="flex flex-wrap items-center gap-2">
+    <button type="button" class="btn-primary" data-convert disabled>Compress to {tool.targetKb}KB</button>
+    <button type="button" class="btn-ghost h-10!" data-clear hidden>Clear</button>
+  </div>
+  <Feedback />
+  <div class="flex flex-col items-start gap-3" data-result></div>
+</div>

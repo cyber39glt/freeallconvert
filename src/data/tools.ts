@@ -10,6 +10,10 @@ export type ToolKind =
   | 'pdf-to-jpg'
   | 'word-to-pdf'
   | 'pdf-to-word'
+  | 'compress-pdf'
+  | 'resize-image'
+  | 'passport'
+  | 'heic'
   | 'media';
 
 export interface Tool {
@@ -26,6 +30,7 @@ export interface Tool {
   output?: 'image/jpeg' | 'image/png' | 'image/webp'; // Default image format.
   job?: 'mp3' | 'mp4';
   compress?: boolean;
+  targetKb?: 100 | 200;
 }
 
 interface Step {
@@ -146,6 +151,113 @@ export const TOOLS: Tool[] = [
       { question: 'Will a JPG always be smaller than a PNG?', answer: 'Usually for photos. Simple graphics with flat colors can be smaller as PNG, so check the sizes shown after converting.' },
       { question: 'Why does text look fuzzy in the JPG?', answer: 'JPG compression softens sharp edges. Raise the quality, or keep the PNG for screenshots and diagrams that need crisp text.' },
       { question: 'Is there a limit on the number of files?', answer: 'The tool sets no limit. Very large images or big batches are limited by your device memory.' },
+    ],
+  },
+  {
+    slug: 'resize-image-to-50kb',
+    kind: 'resize-image',
+    category: 'Images',
+    name: 'Resize Image to 50KB',
+    summary: 'Get JPG or PNG images under 20KB, 50KB or 100KB for upload forms.',
+    keywords: 'reduce size kb 20kb 100kb signature upload form photo shrink',
+    title: 'Resize Image to 50KB, 20KB or 100KB Online',
+    description: 'Resize JPG and PNG images to 50KB or less, or choose 20KB or 100KB. Works in your browser, so your photos are never uploaded.',
+    steps: [
+      { title: 'Add your images', text: 'Drop one or more JPG or PNG files into the box.' },
+      { title: 'Choose the size limit', text: '50KB is selected. You can switch to 20KB or 100KB.' },
+      { title: 'Resize and download', text: 'Click Resize images, check the new size and dimensions, then download.' },
+    ],
+    faqs: [
+      { question: 'Will the file be exactly 50KB?', answer: 'It will be at or under the limit, usually a little below it. Here 1KB means 1,000 bytes, so the file also passes forms that count 1KB as 1,024 bytes. If a form has a minimum size too, check that the result meets it.' },
+      { question: 'Will the width and height change?', answer: 'Only if needed. The tool lowers JPG quality first, and makes the picture smaller only when quality alone is not enough. The new dimensions are shown. It never enlarges an image.' },
+      { question: 'Why is my PNG saved as a JPG?', answer: 'JPG can usually reach a small file size with far less loss for photos. Transparent areas become white. Keep your original if you need transparency.' },
+      { question: 'What if a form needs exact pixel dimensions?', answer: 'This tool does not set a fixed width and height. For 2 by 2 inch or 35 by 45 mm photos, use the Passport Photo Resizer.' },
+    ],
+  },
+  {
+    slug: 'passport-photo-resizer',
+    kind: 'passport',
+    category: 'Images',
+    name: 'Passport Photo Resizer',
+    summary: 'Crop a photo to 2×2 in or 35×45 mm and keep it under a file size limit.',
+    keywords: 'passport visa id photo crop 2x2 35x45 600x600 dpi print',
+    title: 'Passport Photo Resizer: 2x2 in and 35x45 mm',
+    description: 'Crop a photo to 2x2 inches or 35x45 mm at 300 DPI, with an optional 20KB, 50KB or 100KB limit. Private and free in your browser.',
+    steps: [
+      { title: 'Add a photo', text: 'Drop a JPG or PNG picture of one person into the box.' },
+      { title: 'Choose a size and position', text: 'Pick 2×2 in or 35×45 mm, then zoom and drag until the crop looks right. Add a file size limit if you need one.' },
+      { title: 'Create and download', text: 'Click Create passport photo, check the result and download the JPG.' },
+    ],
+    faqs: [
+      { question: 'What size is the finished photo?', answer: 'At 300 DPI, 2 by 2 inches is 600 by 600 pixels, and 35 by 45 mm is 413 by 531 pixels. The print resolution is saved in the JPG. Print at actual size, not "fit to page".' },
+      { question: 'Will my photo be accepted?', answer: 'The tool cannot promise that. It sets the size only and does not check the background, head size, position, expression, lighting or age of the photo. Rules differ between countries and applications, so read the official ones.' },
+      { question: 'Can it remove or change the background?', answer: 'No. Take your photo against the background your application requires.' },
+      { question: 'Can I make it smaller than 20KB, 50KB or 100KB?', answer: 'Yes, choose one of those limits. The pixel size stays the same and only the JPG quality is lowered. If the photo cannot fit, the tool tells you. Check that the result is still sharp.' },
+    ],
+  },
+  {
+    slug: 'heic-to-jpg',
+    kind: 'heic',
+    category: 'Images',
+    name: 'HEIC to JPG',
+    summary: 'Convert iPhone HEIC photos to JPG or PNG without uploading them.',
+    keywords: 'heic heif iphone apple ipad photo png convert',
+    title: 'HEIC to JPG Converter: Free and Private',
+    description: 'Convert Apple HEIC photos to JPG or PNG in your browser. Batch convert and download as a ZIP. Your photos are never uploaded.',
+    steps: [
+      { title: 'Add HEIC photos', text: 'Drop your .heic or .heif files into the box.' },
+      { title: 'Choose JPG or PNG', text: 'JPG is smaller and works almost everywhere. For JPG, you can set the quality.' },
+      { title: 'Convert and download', text: 'Click Convert photos, then download them one by one or as a ZIP.' },
+    ],
+    faqs: [
+      { question: 'What is a HEIC file?', answer: 'HEIC is a photo format that many Apple devices use to save space. Some websites and programs cannot open it, so converting to JPG helps.' },
+      { question: 'Why did a photo fail to convert?', answer: 'There are several kinds of HEIC file, and newer ones may not be readable by the converter in your browser. The file may also be damaged. You can try Safari on a recent Apple device, or export the photo as JPG from your phone.' },
+      { question: 'Are Live Photos and extra images kept?', answer: 'You get one still picture for each file. Video, extra frames and depth data are not included.' },
+      { question: 'Is location data kept?', answer: 'The converted file is a newly saved picture, so details such as GPS location and camera model are not copied. Your original HEIC file is not changed.' },
+    ],
+  },
+  {
+    slug: 'compress-pdf-to-100kb',
+    kind: 'compress-pdf',
+    category: 'PDF',
+    targetKb: 100,
+    name: 'Compress PDF to 100KB',
+    summary: 'Shrink a PDF to 100KB or less for strict upload limits.',
+    keywords: 'reduce pdf size 100kb smaller shrink upload form',
+    title: 'Compress PDF to 100KB Online, No Upload',
+    description: 'Compress a PDF to under 100KB in your browser. See clearly whether the target was reached. Free, private and no signup.',
+    steps: [
+      { title: 'Choose your PDF', text: 'Drop the PDF you want to shrink into the box.' },
+      { title: 'Compress to 100KB', text: 'Click the button. The tool tries to keep the best quality that fits under 100KB.' },
+      { title: 'Check and download', text: 'Download the result, open it and make sure every page is readable before you send it.' },
+    ],
+    faqs: [
+      { question: 'Can every PDF be compressed to under 100KB?', answer: 'No. It depends mostly on the number of pages and what is on them. Short documents have the best chance. If the target cannot be reached, the tool says so and offers the smallest version it could make, if that is smaller than your file.' },
+      { question: 'Will the text stay selectable?', answer: 'Only if a lossless re-save is enough to reach the target. Otherwise each page becomes an image. Text can no longer be selected, searched or read by most screen readers, and links, forms and signatures stop working.' },
+      { question: 'How is 100KB measured?', answer: 'The result is at most 100,000 bytes. That passes forms that count 1KB as 1,000 bytes and forms that count it as 1,024 bytes.' },
+      { question: 'The result looks blurry. What can I do?', answer: 'Fitting many pages into 100KB needs a low resolution. Remove pages you do not need, split the file, or use the 200KB tool if your form allows it.' },
+    ],
+  },
+  {
+    slug: 'compress-pdf-to-200kb',
+    kind: 'compress-pdf',
+    category: 'PDF',
+    targetKb: 200,
+    name: 'Compress PDF to 200KB',
+    summary: 'Shrink a PDF to 200KB or less while keeping more detail.',
+    keywords: 'reduce pdf size 200kb smaller shrink upload form',
+    title: 'Compress PDF to 200KB Online, No Upload',
+    description: 'Compress a PDF to under 200KB without uploading it. The tool picks the resolution and JPG quality for you, right in your browser.',
+    steps: [
+      { title: 'Choose your PDF', text: 'Drop the PDF you want to shrink into the box.' },
+      { title: 'Compress to 200KB', text: 'Click the button. The tool tries to keep the best quality that fits under 200KB.' },
+      { title: 'Check and download', text: 'Download the result, open it and make sure every page is readable before you send it.' },
+    ],
+    faqs: [
+      { question: 'When should I choose 200KB instead of 100KB?', answer: 'Choose 200KB whenever your upload form allows it. The larger limit leaves room for a higher resolution or quality, which helps with small print and scanned pages.' },
+      { question: 'How does the tool shrink my PDF?', answer: 'It first tries a lossless re-save. If that is not enough, it renders the pages as JPG images and tests several resolution and quality settings to find one that fits.' },
+      { question: 'What if my PDF is already under 200KB?', answer: 'The tool tells you and leaves it alone, so you can use your original file without losing any quality.' },
+      { question: 'Is there a page limit?', answer: 'Turning pages into images is limited to 60 pages. A document with many pages may not fit under 200KB at all.' },
     ],
   },
   {
@@ -301,15 +413,20 @@ export const TOOLS: Tool[] = [
 
 /** The "Related Tools" links on each page, most relevant first. */
 export const RELATED: Record<string, string[]> = {
-  'image-compressor': ['jpg-to-webp', 'image-converter', 'png-to-jpg', 'images-to-pdf'],
+  'compress-pdf-to-200kb': ['compress-pdf-to-100kb', 'merge-pdf', 'images-to-pdf', 'pdf-to-word'],
+  'compress-pdf-to-100kb': ['compress-pdf-to-200kb', 'merge-pdf', 'pdf-to-jpg', 'resize-image-to-50kb'],
+  'heic-to-jpg': ['resize-image-to-50kb', 'passport-photo-resizer', 'image-converter', 'images-to-pdf'],
+  'passport-photo-resizer': ['resize-image-to-50kb', 'heic-to-jpg', 'image-compressor', 'images-to-pdf'],
+  'resize-image-to-50kb': ['passport-photo-resizer', 'image-compressor', 'heic-to-jpg', 'compress-pdf-to-100kb'],
+  'image-compressor': ['resize-image-to-50kb', 'jpg-to-webp', 'image-converter', 'png-to-jpg'],
   'image-converter': ['image-compressor', 'webp-to-png', 'jpg-to-webp', 'png-to-jpg'],
   'webp-to-png': ['png-to-jpg', 'image-converter', 'image-compressor', 'jpg-to-webp'],
-  'jpg-to-webp': ['image-compressor', 'webp-to-png', 'image-converter', 'png-to-jpg'],
-  'png-to-jpg': ['image-compressor', 'webp-to-png', 'image-converter', 'images-to-pdf'],
-  'merge-pdf': ['images-to-pdf', 'pdf-to-jpg', 'word-to-pdf', 'pdf-to-word'],
-  'images-to-pdf': ['merge-pdf', 'pdf-to-jpg', 'word-to-pdf', 'image-compressor'],
+  'jpg-to-webp': ['image-compressor', 'webp-to-png', 'image-converter', 'heic-to-jpg'],
+  'png-to-jpg': ['resize-image-to-50kb', 'image-compressor', 'webp-to-png', 'heic-to-jpg'],
+  'merge-pdf': ['compress-pdf-to-200kb', 'images-to-pdf', 'pdf-to-jpg', 'word-to-pdf'],
+  'images-to-pdf': ['merge-pdf', 'compress-pdf-to-100kb', 'pdf-to-jpg', 'image-compressor'],
   'pdf-to-jpg': ['images-to-pdf', 'pdf-to-word', 'merge-pdf', 'image-compressor'],
-  'word-to-pdf': ['pdf-to-word', 'merge-pdf', 'images-to-pdf', 'pdf-to-jpg'],
+  'word-to-pdf': ['pdf-to-word', 'compress-pdf-to-200kb', 'merge-pdf', 'images-to-pdf'],
   'pdf-to-word': ['word-to-pdf', 'pdf-to-jpg', 'merge-pdf', 'images-to-pdf'],
   'mp4-to-mp3': ['video-converter', 'image-converter', 'merge-pdf'],
   'video-converter': ['mp4-to-mp3', 'image-compressor', 'image-converter'],
