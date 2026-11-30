@@ -1,0 +1,11 @@
+# Old addresses, redirected to the root-level pages.
+/tools/image-converter /image-converter 301
+/tools/webp-to-png /webp-to-png 301
+/tools/jpg-to-webp /jpg-to-webp 301
+/tools/png-to-jpg /png-to-jpg 301
+/tools/merge-pdf /merge-pdf 301
+/tools/images-to-pdf /images-to-pdf 301
+/tools/pdf-to-jpg /pdf-to-jpg 301
+/tools/mp4-to-mp3 /mp4-to-mp3 301
+/tools/video-converter /video-converter 301
+/tools / 301

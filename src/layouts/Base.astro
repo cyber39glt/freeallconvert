@@ -1,0 +1,97 @@
+---
+import '../styles/global.css';
+import AdSlot from '../components/AdSlot.astro';
+import { PRIVACY_BADGE, SITE_NAME } from '../config';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string; // Canonical path, for example "/merge-pdf".
+  schema?: object;
+  noindex?: boolean;
+}
+const { title, description, path, schema, noindex = false } = Astro.props;
+const canonical = new URL(path, Astro.site).href;
+// "<" is escaped so the JSON can never close the script tag early.
+const jsonLd = schema && JSON.stringify(schema).replace(/</g, '\\u003c');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- Runs before the page is drawn, so there is no flash of the wrong theme. -->
+    <script is:inline>
+      (() => {
+        let saved = null;
+        try { saved = localStorage.getItem('theme'); } catch {}
+        const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', dark);
+      })();
+    </script>
+    {jsonLd && <script is:inline type="application/ld+json" set:html={jsonLd} />}
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <header class="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+        <a href="/" class="flex items-center gap-2 text-lg font-bold">
+          <img src="/favicon.svg" alt="" width="28" height="28" />
+          {SITE_NAME}
+        </a>
+        <button type="button" id="theme-toggle" class="btn-ghost" aria-pressed="false">
+          <span class="dark:hidden">🌙 Dark mode</span>
+          <span class="hidden dark:inline">☀️ Light mode</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="mx-auto w-full max-w-6xl flex-1 px-4 py-4">
+      <p class="mx-auto mb-4 flex w-fit items-center gap-2 rounded-full border border-emerald-300 bg-emerald-50 px-4 py-2 text-center text-sm font-semibold text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">
+        <span aria-hidden="true">🔒</span>
+        {PRIVACY_BADGE}
+      </p>
+
+      <AdSlot position="top-banner" />
+
+      <div class="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px]">
+        <main class="min-w-0"><slot /></main>
+        <aside aria-label="Advertisement">
+          <div class="lg:sticky lg:top-4"><AdSlot position="sidebar" /></div>
+        </aside>
+      </div>
+    </div>
+
+    <footer class="border-t border-slate-200 px-4 py-6 text-center text-sm text-slate-600 dark:border-slate-800 dark:text-slate-400">
+      <p>{SITE_NAME}: free file tools that run on your device. No signup.</p>
+      <p class="mt-1">
+        Video and audio tools use FFmpeg (<a class="underline" href="/ffmpeg/NOTICE.txt">license and source</a>).
+      </p>
+    </footer>
+
+    <script>
+      const toggle = document.getElementById('theme-toggle')!;
+      const root = document.documentElement;
+      toggle.setAttribute('aria-pressed', String(root.classList.contains('dark')));
+      toggle.addEventListener('click', () => {
+        const dark = root.classList.toggle('dark');
+        toggle.setAttribute('aria-pressed', String(dark));
+        try {
+          localStorage.setItem('theme', dark ? 'dark' : 'light');
+        } catch {
+          // Storage can be blocked. The toggle still works for this page.
+        }
+      });
+    </script>
+  </body>
+</html>

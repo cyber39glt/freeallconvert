@@ -1,0 +1,48 @@
+---
+import Dropzone from '../Dropzone.astro';
+import Feedback from '../Feedback.astro';
+import type { Tool } from '../../data/tools';
+
+interface Props {
+  tool: Tool;
+}
+const { tool } = Astro.props;
+// The compressor offers only the formats that have a quality setting.
+const formats = tool.compress
+  ? [
+      ['auto', 'Keep format (PNG becomes WebP)'],
+      ['image/jpeg', 'JPG'],
+      ['image/webp', 'WebP'],
+    ]
+  : [
+      ['image/jpeg', 'JPG'],
+      ['image/png', 'PNG'],
+      ['image/webp', 'WebP'],
+    ];
+const quality = tool.compress ? 70 : 82;
+---
+
+<div class="space-y-4" data-tool="image" data-compress={tool.compress ? 'true' : undefined}>
+  <Dropzone accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple label="Drop images here" hint="JPG, PNG or WebP. Add as many as you like." />
+  <div class="card grid gap-4 sm:grid-cols-2">
+    <label class="field">
+      {tool.compress ? 'Output format' : 'Convert to'}
+      <select class="select" data-format>
+        {formats.map(([value, label]) => <option value={value} selected={value === tool.output}>{label}</option>)}
+      </select>
+    </label>
+    <label class="field">
+      <span>Quality: <output data-quality-value>{quality}%</output></span>
+      <input type="range" min="10" max="100" value={quality} class="w-full accent-indigo-600" data-quality />
+      <span class="text-xs font-normal" data-quality-note hidden>PNG is lossless, so the quality slider does not apply.</span>
+    </label>
+    <p class="text-xs text-slate-600 sm:col-span-2 dark:text-slate-400">EXIF metadata, such as GPS location and camera details, is always removed.</p>
+  </div>
+  <ul class="space-y-2" data-list aria-label="Selected images"></ul>
+  <div class="flex flex-wrap gap-3">
+    <button type="button" class="btn-primary" data-convert disabled>{tool.compress ? 'Compress' : 'Convert'}</button>
+    <button type="button" class="btn-primary" data-zip hidden>Download All as ZIP</button>
+    <button type="button" class="btn-ghost" data-clear hidden>Clear all</button>
+  </div>
+  <Feedback />
+</div>

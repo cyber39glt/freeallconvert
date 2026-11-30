@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+
+# Copied from node_modules by scripts/copy-assets.mjs
+public/ffmpeg/
+public/pdfjs/
+
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db

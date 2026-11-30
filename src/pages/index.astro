@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE_NAME } from '../config';
+import { CATEGORIES, TOOLS } from '../data/tools';
+
+const title = `${SITE_NAME}: Free Private File Converter in Your Browser`;
+const description = 'Convert images, PDFs, Word files, video and audio for free in your browser. No uploads, no signup, and your files stay on your device.';
+const schema = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: new URL('/', Astro.site).href, description };
+---
+
+<Base title={title} description={description} path="/" schema={schema}>
+  <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Convert files without uploading them</h1>
+  <p class="mt-3 text-slate-600 dark:text-slate-400">Image, PDF, Word, video and audio tools that run on your own device. Free, with no signup.</p>
+
+  <label class="mt-6 block">
+    <span class="sr-only">Search tools</span>
+    <input
+      type="search"
+      id="tool-search"
+      placeholder="Search tools, for example “pdf” or “mp3”"
+      autocomplete="off"
+      class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base dark:border-slate-700 dark:bg-slate-900"
+    />
+  </label>
+  <p id="search-count" class="sr-only" role="status" aria-live="polite"></p>
+  <p id="no-results" class="notice mt-6" hidden>No tools match your search. Try a file type such as “jpg”.</p>
+
+  {CATEGORIES.map((category) => (
+    <section class="mt-8" data-category>
+      <h2 class="text-xl font-bold">{category}</h2>
+      <ul class="mt-3 grid gap-4 sm:grid-cols-2">
+        {TOOLS.filter((tool) => tool.category === category).map((tool) => (
+          <li data-search={`${tool.name} ${tool.summary} ${tool.keywords} ${category}`.toLowerCase()}>
+            <a href={`/${tool.slug}`} class="card block h-full transition hover:-translate-y-0.5 hover:border-indigo-400 hover:shadow-md">
+              <h3 class="font-semibold">{tool.name}</h3>
+              <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">{tool.summary}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Base>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('#tool-search')!;
+  const sections = document.querySelectorAll<HTMLElement>('[data-category]');
+
+  function filter(): void {
+    // Every typed word must match, in any order.
+    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let total = 0;
+    sections.forEach((section) => {
+      let visible = 0;
+      section.querySelectorAll<HTMLElement>('[data-search]').forEach((card) => {
+        card.hidden = !words.every((word) => card.dataset.search!.includes(word));
+        if (!card.hidden) visible += 1;
+      });
+      section.hidden = visible === 0;
+      total += visible;
+    });
+    document.getElementById('no-results')!.hidden = total > 0;
+    document.getElementById('search-count')!.textContent = words.length ? `${total} tools found` : '';
+  }
+
+  input.addEventListener('input', filter);
+  filter(); // The browser may restore typed text after "Back".
+</script>

@@ -1,0 +1,37 @@
+---
+import Dropzone from '../Dropzone.astro';
+import Feedback from '../Feedback.astro';
+---
+
+<div class="space-y-4" data-tool="word-to-pdf">
+  <Dropzone accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" label="Drop a Word file here" hint="One .docx file, up to 50 MB." />
+  <p class="file-name" data-selected hidden></p>
+  <div class="card grid gap-4 sm:grid-cols-2">
+    <label class="field">
+      Paper size
+      <select class="select" data-paper>
+        <option value="a4">A4</option>
+        <option value="letter">US Letter</option>
+      </select>
+    </label>
+    <p class="text-xs text-slate-600 dark:text-slate-400">
+      The layout is simplified and can differ from Microsoft Word. Text in the PDF is saved as an image, so it cannot be selected or searched.
+    </p>
+  </div>
+  <div class="flex flex-wrap gap-3">
+    <button type="button" class="btn-primary" data-convert disabled>Download PDF</button>
+    <button type="button" class="btn-ghost" data-clear hidden>Clear</button>
+  </div>
+  <Feedback />
+  <section data-preview-section hidden>
+    <h2 class="mb-2 text-lg font-semibold">Preview</h2>
+    <div class="max-h-[70vh] overflow-x-hidden overflow-y-auto rounded-xl border border-slate-300 bg-slate-300 dark:border-slate-700" data-preview tabindex="0">
+      <div class="mx-auto overflow-hidden" data-preview-sizer></div>
+    </div>
+  </section>
+</div>
+
+<style is:global>
+  /* The iframe is created by the tool script. It is scaled from its top left corner. */
+  [data-preview-sizer] iframe { display: block; border: 0; transform-origin: 0 0; }
+</style>

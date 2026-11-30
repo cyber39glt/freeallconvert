@@ -1,0 +1,32 @@
+---
+import Dropzone from '../Dropzone.astro';
+import Feedback from '../Feedback.astro';
+---
+
+<div class="space-y-4" data-tool="images-to-pdf">
+  <Dropzone accept="image/jpeg,image/png,.jpg,.jpeg,.png" multiple label="Drop images here" hint="JPG or PNG. Each image becomes one page." />
+  <div class="card grid gap-4 sm:grid-cols-2">
+    <label class="field">
+      Page size
+      <select class="select" data-page-size>
+        <option value="fit">Fit to image</option>
+        <option value="a4">A4</option>
+        <option value="letter">US Letter</option>
+      </select>
+    </label>
+    <label class="field">
+      Margin
+      <select class="select" data-margin>
+        <option value="0">None</option>
+        <option value="18">Small</option>
+        <option value="36">Large</option>
+      </select>
+    </label>
+  </div>
+  <ol class="space-y-2" data-list aria-label="Images in page order"></ol>
+  <div class="flex flex-wrap gap-3">
+    <button type="button" class="btn-primary" data-convert disabled>Create PDF</button>
+    <button type="button" class="btn-ghost" data-clear hidden>Clear all</button>
+  </div>
+  <Feedback />
+</div>

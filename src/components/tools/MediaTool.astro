@@ -1,0 +1,66 @@
+---
+import Dropzone from '../Dropzone.astro';
+import Feedback from '../Feedback.astro';
+import type { Tool } from '../../data/tools';
+
+interface Props {
+  tool: Tool;
+}
+const { tool } = Astro.props;
+const isAudio = tool.job === 'mp3';
+const accept = isAudio
+  ? 'video/mp4,video/quicktime,video/webm,.mp4,.m4v,.mov,.webm'
+  : 'video/*,.mp4,.m4v,.mov,.webm,.mkv,.avi,.ogv,.mpg,.mpeg,.3gp,.flv,.wmv,.ts';
+---
+
+<div class="space-y-4" data-tool="media" data-job={tool.job}>
+  <noscript><p class="notice">This tool needs JavaScript.</p></noscript>
+  <p class="notice" data-unsupported hidden>
+    <strong>This browser cannot run the converter.</strong> WebAssembly or web workers are unavailable.
+    Try a current version of Chrome, Edge, Firefox or Safari, and turn off strict lockdown modes for this site.
+  </p>
+  <p class="notice" data-compat hidden>
+    <strong>Compatibility mode:</strong> SharedArrayBuffer is not available on this page, so the converter
+    uses its single-threaded engine. Your files still stay on your device. Large videos take longer.
+  </p>
+  <Dropzone accept={accept} label="Drop a video here" hint={isAudio ? 'MP4, MOV or WebM, under 2 GB.' : 'MOV, WebM, MKV, AVI, MP4 and more, under 2 GB.'} />
+  <p class="file-name" data-selected hidden></p>
+  <div class="card grid gap-4 sm:grid-cols-2">
+    {isAudio ? (
+      <label class="field">
+        MP3 bitrate
+        <select class="select" data-bitrate>
+          <option value="128k">128 kbps</option>
+          <option value="192k" selected>192 kbps</option>
+          <option value="320k">320 kbps</option>
+        </select>
+      </label>
+    ) : (
+      <>
+        <label class="field">
+          Quality
+          <select class="select" data-crf>
+            <option value="20">High quality</option>
+            <option value="23" selected>Balanced</option>
+            <option value="28">Smaller file</option>
+          </select>
+        </label>
+        <label class="field">
+          Maximum height
+          <select class="select" data-max-height>
+            <option value="">Original</option>
+            <option value="720">720p</option>
+            <option value="480">480p</option>
+          </select>
+        </label>
+      </>
+    )}
+  </div>
+  <div class="flex flex-wrap gap-3">
+    <button type="button" class="btn-primary" data-convert disabled>{isAudio ? 'Extract MP3' : 'Convert to MP4'}</button>
+    <button type="button" class="btn-ghost" data-cancel data-keep-enabled hidden>Cancel</button>
+    <button type="button" class="btn-ghost" data-clear hidden>Clear</button>
+  </div>
+  <Feedback />
+  <div class="flex flex-col items-start gap-3" data-result></div>
+</div>

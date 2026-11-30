@@ -1,0 +1,18 @@
+---
+interface Props {
+  accept: string;
+  multiple?: boolean;
+  label: string;
+  hint: string;
+}
+const { accept, multiple = false, label, hint } = Astro.props;
+---
+
+<label class="dropzone" data-dropzone>
+  <span class="text-4xl" aria-hidden="true">📂</span>
+  <span class="text-lg font-semibold">{label}</span>
+  <span class="text-sm text-slate-600 dark:text-slate-400">{hint}</span>
+  <span class="btn-primary mt-2" aria-hidden="true">Browse files</span>
+  <!-- Enabled by the tool script once it is ready. -->
+  <input type="file" class="sr-only" accept={accept} multiple={multiple} disabled />
+</label>

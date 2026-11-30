@@ -1,0 +1,134 @@
+# FreeAllConvert
+
+A file converter that runs entirely in the browser. It is a static Astro and
+Tailwind CSS site with no backend, no accounts and no file uploads.
+
+| Tools | Pages | Library |
+|---|---|---|
+| Images | `/image-compressor`, `/image-converter`, `/webp-to-png`, `/jpg-to-webp`, `/png-to-jpg` | Canvas API, JSZip |
+| PDF | `/merge-pdf`, `/images-to-pdf`, `/pdf-to-jpg` | pdf-lib, pdf.js |
+| Documents | `/word-to-pdf`, `/pdf-to-word` | mammoth, DOMPurify, html2canvas, jsPDF, pdf.js, docx |
+| Video and audio | `/mp4-to-mp3`, `/video-converter` | ffmpeg.wasm |
+
+Old `/tools/...` addresses redirect to the new pages through `public/_redirects`.
+Cloudflare Pages applies that file; `npm run dev` and `npm run preview` do not.
+
+## Run it on your computer
+
+You need Node.js 22.12 or newer.
+
+```bash
+npm install
+npm run dev
+```
+
+Then open http://localhost:4321.
+
+| Command | What it does |
+|---|---|
+| `npm run build` | Builds the site into `dist/` and checks file sizes |
+| `npm run preview` | Serves the built site |
+| `npm test` | Runs the unit tests |
+| `npm run check` | Type-checks the project |
+
+You may see `EBADENGINE` warnings during install on Node 22.12. The build works.
+
+## Deploy to Cloudflare Pages
+
+1. Push this folder to a GitHub or GitLab repository.
+2. In Cloudflare, create a **Pages** project and connect the repository.
+3. Use these settings:
+
+   | Setting | Value |
+   |---|---|
+   | Framework preset | Astro |
+   | Build command | `npm run build` |
+   | Build output directory | `dist` |
+
+4. Add an environment variable named `SITE_URL` with your public address, such as
+   `https://your-project.pages.dev` (no trailing slash). Then deploy.
+
+**Do not skip `SITE_URL`.** Without it, canonical links, the sitemap and
+`robots.txt` point to `https://example.com`, which hurts search indexing. If you
+add a custom domain later, update the variable and redeploy.
+
+To test a build with your address:
+
+```powershell
+$env:SITE_URL = "https://your-project.pages.dev"; npm run build
+```
+
+```bash
+SITE_URL=https://your-project.pages.dev npm run build
+```
+
+After deploying, add your site in Google Search Console and submit
+`/sitemap.xml`. This helps Google find your pages, but Google decides what to
+index.
+
+## What the document converters can and cannot do
+
+**Word to PDF** reads `.docx` files only.
+
+- It keeps headings, paragraphs, bold and italic text, lists, tables, most
+  pictures and manual page breaks, in a simplified layout.
+- It does not reproduce fonts, colors, alignment, columns, headers, footers or
+  page numbers, so page breaks can differ from Microsoft Word.
+- Each PDF page is an image. Text cannot be selected or searched, screen readers
+  cannot read it, and files are larger than text-based PDFs. This tool's own
+  PDF to Word page cannot read text back out of them.
+- A single paragraph or table row taller than a page may be cut across pages.
+- The document is untrusted input. Its HTML is cleaned, links are removed, and
+  the preview frame cannot run scripts or load anything from the internet.
+
+**PDF to Word** converts text only.
+
+- Paragraphs and headings are estimated from where text sits on the page.
+- Images, tables, columns, fonts and exact layout are not recreated.
+- Scanned PDFs need OCR, which is not included.
+
+## How video conversion works
+
+- **Split engine file.** Cloudflare Pages rejects files over 25 MiB, and the
+  FFmpeg engine is about 31 MiB. `scripts/copy-assets.mjs` splits it into two
+  parts, and the browser joins them. Everything is served from your own domain.
+- **Single-threaded.** The site uses the single-threaded engine, which does not
+  need `SharedArrayBuffer`. The multi-threaded engine would require
+  cross-origin isolation headers (COOP and COEP), and those commonly stop
+  third-party ads from loading.
+- **Notices.** When `SharedArrayBuffer` is unavailable (normal for this site),
+  the video pages show a "Compatibility mode" notice. If the engine cannot start
+  at all, the page explains why that may happen.
+- **Limits.** Files must be under 2 GB, and many devices run out of memory
+  sooner. Conversion is much slower than in a desktop app.
+
+## Adding ads
+
+Two placeholders are in `src/components/AdSlot.astro`: `#ad-top-banner` and
+`#ad-sidebar`. On small screens, the sidebar slot moves below the content.
+
+Before you turn on AdSense:
+
+- **Privacy claim.** Ad and analytics scripts run on the same page as the
+  converters, so in principle they can access what is on that page. The
+  converters do not upload files, but you cannot control third-party code.
+  Review the badge wording in `src/config.ts` with that in mind.
+- **Required pages.** AdSense expects a privacy policy. Visitors in the EEA, UK
+  and Switzerland also need a consent prompt. Neither is included.
+- Add an `ads.txt` file to `public/` when AdSense gives you one.
+
+## Licenses
+
+The video tools ship `@ffmpeg/core`, which is licensed **GPL-2.0-or-later**.
+You are distributing it when you host this site. The build adds a notice with
+the source link at `/ffmpeg/NOTICE.txt`; keep it, and check that you can meet
+the license terms. Some video and audio codecs may also be covered by patents in
+some countries. The other libraries have their own, more permissive licenses.
+
+## Change or add things
+
+- **Site name and badge:** `src/config.ts`
+- **Tool titles, descriptions, steps and FAQs:** `src/data/tools.ts`. The
+  homepage, tool pages and sitemap are built from this list.
+- **Response headers:** `public/_headers`
+- **Converter code:** `src/scripts/tools/`

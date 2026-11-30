@@ -1,0 +1,30 @@
+---
+import Dropzone from '../Dropzone.astro';
+import Feedback from '../Feedback.astro';
+---
+
+<div class="space-y-4" data-tool="pdf-to-jpg">
+  <Dropzone accept="application/pdf,.pdf" label="Drop a PDF here" hint="One PDF at a time." />
+  <p class="file-name" data-selected hidden></p>
+  <div class="card grid gap-4 sm:grid-cols-2">
+    <label class="field">
+      Resolution
+      <select class="select" data-resolution>
+        <option value="1">72 DPI (small)</option>
+        <option value="2" selected>144 DPI (recommended)</option>
+        <option value="3">216 DPI (sharp)</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>JPG quality: <output data-quality-value>90%</output></span>
+      <input type="range" min="10" max="100" value="90" class="w-full accent-indigo-600" data-quality />
+    </label>
+  </div>
+  <div class="flex flex-wrap gap-3">
+    <button type="button" class="btn-primary" data-convert disabled>Convert to JPG</button>
+    <button type="button" class="btn-primary" data-zip hidden>Download All as ZIP</button>
+    <button type="button" class="btn-ghost" data-clear hidden>Clear</button>
+  </div>
+  <Feedback />
+  <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3" data-grid aria-label="Rendered pages"></ul>
+</div>

@@ -1,0 +1,14 @@
+---
+import Dropzone from '../Dropzone.astro';
+import Feedback from '../Feedback.astro';
+---
+
+<div class="space-y-4" data-tool="merge-pdf">
+  <Dropzone accept="application/pdf,.pdf" multiple label="Drop PDF files here" hint="Add two or more PDFs." />
+  <ol class="space-y-2" data-list aria-label="PDF files in merge order"></ol>
+  <div class="flex flex-wrap gap-3">
+    <button type="button" class="btn-primary" data-convert disabled>Merge PDF</button>
+    <button type="button" class="btn-ghost" data-clear hidden>Clear all</button>
+  </div>
+  <Feedback />
+</div>

@@ -1,0 +1,12 @@
+---
+// Progress bar and status message, shared by every tool.
+---
+
+<div data-progress hidden>
+  <div class="mb-1 flex justify-between gap-3 text-sm">
+    <span data-progress-label></span>
+    <span data-progress-percent class="tabular-nums"></span>
+  </div>
+  <progress class="h-3 w-full accent-indigo-600" max="100" value="0"></progress>
+</div>
+<p data-status class="status" role="status" aria-live="polite" hidden></p>

@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import ImageTool from '../components/tools/ImageTool.astro';
+import MergePdfTool from '../components/tools/MergePdfTool.astro';
+import ImagesToPdfTool from '../components/tools/ImagesToPdfTool.astro';
+import PdfToJpgTool from '../components/tools/PdfToJpgTool.astro';
+import MediaTool from '../components/tools/MediaTool.astro';
+import WordToPdfTool from '../components/tools/WordToPdfTool.astro';
+import PdfToWordTool from '../components/tools/PdfToWordTool.astro';
+import { SITE_NAME } from '../config';
+import { RELATED, TOOLS, type Tool } from '../data/tools';
+
+export function getStaticPaths() {
+  return TOOLS.map((tool) => ({ params: { slug: tool.slug }, props: { tool } }));
+}
+
+interface Props {
+  tool: Tool;
+}
+const { tool } = Astro.props;
+const path = `/${tool.slug}`;
+const url = new URL(path, Astro.site).href;
+const related = RELATED[tool.slug]!.map((slug) => TOOLS.find((other) => other.slug === slug)!);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'SoftwareApplication',
+      name: tool.name,
+      description: tool.description,
+      url,
+      applicationCategory: tool.category === 'PDF Tools' ? 'UtilitiesApplication' : 'MultimediaApplication',
+      operatingSystem: 'Any',
+      browserRequirements: 'Requires JavaScript and a modern web browser',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    },
+    {
+      // Built from the same list as the visible questions, so they always match.
+      '@type': 'FAQPage',
+      mainEntity: tool.faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+      })),
+    },
+  ],
+};
+---
+
+<Base title={`${tool.title} | ${SITE_NAME}`} description={tool.description} path={path} schema={schema}>
+  <nav aria-label="Breadcrumb" class="mb-2 text-sm">
+    <a href="/" class="text-indigo-700 hover:underline dark:text-indigo-300">← All tools</a>
+  </nav>
+  <h1 class="text-3xl font-bold tracking-tight">{tool.name}</h1>
+  <p class="mt-2 mb-6 text-slate-600 dark:text-slate-400">{tool.summary}</p>
+
+  {tool.kind === 'image' && <ImageTool tool={tool} />}
+  {tool.kind === 'merge-pdf' && <MergePdfTool />}
+  {tool.kind === 'images-to-pdf' && <ImagesToPdfTool />}
+  {tool.kind === 'pdf-to-jpg' && <PdfToJpgTool />}
+  {tool.kind === 'word-to-pdf' && <WordToPdfTool />}
+  {tool.kind === 'pdf-to-word' && <PdfToWordTool />}
+  {tool.kind === 'media' && <MediaTool tool={tool} />}
+
+  <section class="mt-12" aria-labelledby="how-to">
+    <h2 id="how-to" class="text-2xl font-bold">How to Convert in 3 Steps</h2>
+    <ol class="mt-4 grid gap-4 sm:grid-cols-3">
+      {tool.steps.map((step, index) => (
+        <li class="card">
+          <span class="flex size-8 items-center justify-center rounded-full bg-indigo-600 text-sm font-bold text-white">{index + 1}</span>
+          <h3 class="mt-3 font-semibold">{step.title}</h3>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">{step.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="mt-12" aria-labelledby="faq">
+    <h2 id="faq" class="text-2xl font-bold">Frequently Asked Questions</h2>
+    <div class="mt-4 space-y-3">
+      {tool.faqs.map((faq) => (
+        <details class="card">
+          <summary class="font-semibold">{faq.question}</summary>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">{faq.answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="mt-12" aria-labelledby="related">
+    <h2 id="related" class="text-xl font-bold">Related Tools</h2>
+    <ul class="mt-3 flex flex-wrap gap-2">
+      {related.map((other) => <li><a class="btn-ghost" href={`/${other.slug}`}>{other.name}</a></li>)}
+    </ul>
+  </section>
+</Base>
+
+<script>
+  import '../scripts/tool-loader.ts';
+</script>
