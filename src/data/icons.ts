@@ -18,6 +18,7 @@ export const ICONS = {
   file: FILE,
   crop: tone('<rect x="7" y="7" width="10" height="10"/>') + '<path d="M7 2v15h15"/><path d="M2 7h15v15"/>',
   idCard: tone('<rect x="4" y="3" width="16" height="18" rx="2"/>') + '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7.500 18a4.500 4.500 0 0 1 9 0"/>',
+  calculator: tone('<rect x="7" y="6" width="10" height="4" rx="1"/>') + '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M7 6h10v4H7z"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/>',
   upload: '<path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/>',
   lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',

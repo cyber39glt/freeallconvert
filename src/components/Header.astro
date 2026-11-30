@@ -18,7 +18,7 @@ const item = 'flex items-center gap-3 rounded-md px-2.5 py-2 text-[13px] font-me
       {SITE_NAME}
     </a>
 
-    <nav aria-label="Tool categories" class="ml-6 hidden items-center gap-1 md:flex">
+    <nav aria-label="Tool categories" class="ml-6 hidden items-center gap-1 lg:flex">
       {groups.map((group) => (
         <div class="relative">
           <button type="button" class="flex h-9 items-center gap-1 rounded-md px-3 text-[13px] font-medium text-muted hover:bg-subtle hover:text-ink aria-expanded:bg-subtle aria-expanded:text-ink" data-menu-button aria-expanded="false" aria-controls={`menu-${group.hash}`}>
@@ -49,13 +49,13 @@ const item = 'flex items-center gap-3 rounded-md px-2.5 py-2 text-[13px] font-me
         <Icon name="moon" class="dark:hidden" />
         <Icon name="sun" class="hidden dark:block" />
       </button>
-      <button type="button" class="btn-icon md:hidden" data-menu-button aria-expanded="false" aria-controls="menu-mobile" aria-label="Browse tools">
+      <button type="button" class="btn-icon lg:hidden" data-menu-button aria-expanded="false" aria-controls="menu-mobile" aria-label="Browse tools">
         <Icon name="menu" />
       </button>
     </div>
   </div>
 
-  <nav id="menu-mobile" aria-label="All tools" class="absolute inset-x-0 top-16 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-line bg-surface px-4 py-3 md:hidden" data-menu hidden>
+  <nav id="menu-mobile" aria-label="All tools" class="absolute inset-x-0 top-16 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-line bg-surface px-4 py-3 lg:hidden" data-menu hidden>
     {groups.map((group) => (
       <div class="py-1.5">
         <a href={`/#${group.hash}`} class="eyebrow block px-2.5 py-1">{group.label}</a>

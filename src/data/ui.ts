@@ -27,6 +27,7 @@ export const TOOL_UI: Record<string, ToolUI> = {
   'heic-to-jpg': { icon: 'image', tagline: 'Open iPhone photos anywhere.', badge: ['HEIC', 'JPG'], formats: ['HEIC', 'HEIF'], output: 'JPG or PNG', limit: MEMORY },
   'compress-pdf-to-100kb': { icon: 'compress', tagline: 'For strict upload limits.', badge: ['PDF', '≤100KB'], formats: ['PDF'], output: 'PDF, targeting 100KB or less', limit: '60 pages if pages become images' },
   'compress-pdf-to-200kb': { icon: 'compress', tagline: 'More detail, still small.', badge: ['PDF', '≤200KB'], formats: ['PDF'], output: 'PDF, targeting 200KB or less', limit: '60 pages if pages become images' },
+  'usd-to-ngn-remote-salary-calculator': { icon: 'calculator', tagline: 'Remote pay in naira, after fees.', badge: ['USD', 'NGN'], formats: [], output: 'Gross and net pay in naira', limit: 'Not applicable' },
   'merge-pdf': { icon: 'merge', tagline: 'Combine PDFs in any order.', badge: ['PDF', 'PDF'], formats: ['PDF'], output: 'One PDF', limit: MEMORY },
   'images-to-pdf': { icon: 'images', tagline: 'One image per PDF page.', badge: ['JPG/PNG', 'PDF'], formats: ['JPG', 'PNG'], output: 'One PDF', limit: MEMORY },
   'pdf-to-jpg': { icon: 'pages', tagline: 'Save each page as an image.', badge: ['PDF', 'JPG'], formats: ['PDF'], output: 'One JPG per page', limit: MEMORY },
@@ -42,10 +43,12 @@ export const CATEGORY_UI: Record<Category, { key: string; pill: string; blurb: s
   PDF: { key: 'pdf', pill: 'PDF', blurb: 'Compress and merge PDFs, or move between pages and images.' },
   'Word & Docs': { key: 'docs', pill: 'Word & Docs', blurb: 'Move between Word documents and PDF.' },
   'Video & Audio': { key: 'media', pill: 'Video & Audio', blurb: 'Extract audio and convert video to MP4.' },
+  'Finance & Calculators': { key: 'finance', pill: 'Finance', blurb: 'Work out what remote income is worth in naira.' },
 };
 
 export const NAV_GROUPS: { label: string; hash: string; categories: Category[] }[] = [
   { label: 'Images', hash: 'images', categories: ['Images'] },
   { label: 'PDF & Docs', hash: 'pdf', categories: ['PDF', 'Word & Docs'] },
   { label: 'Video & Audio', hash: 'media', categories: ['Video & Audio'] },
+  { label: 'Finance', hash: 'finance', categories: ['Finance & Calculators'] },
 ];

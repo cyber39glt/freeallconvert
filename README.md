@@ -123,6 +123,25 @@ index.
   Choosing an action passes the files to the tool page through IndexedDB, in the
   visitor's own browser, and deletes them when the tool reads them.
 
+## Salary calculator
+
+`/usd-to-ngn-remote-salary-calculator` converts USD, GBP or EUR pay to naira.
+
+- **Check the tax rules regularly.** The bands, rent relief and minimum wage
+  figure are at the top of `src/scripts/lib/salary.ts`, based on the Nigeria Tax
+  Act, 2025. If they change, update that file, the FAQ in `src/data/tools.ts`,
+  the hints in `SalaryCalculator.astro` and `tests/salary.test.mjs`.
+- It is an estimate. It leaves out business expenses, foreign tax credit and
+  flat fees, and has not been reviewed by a tax professional.
+- Exchange rates are typed by the visitor. Nothing is fetched or stored.
+- **Affiliate links** are in `AFFILIATE_OFFERS` in `src/config.ts`. The page shows
+  a disclosure and marks the links `sponsored`. Test each link to confirm that
+  your referral is credited. Grey's current link uses Firebase Dynamic Links
+  (`page.link`), which Google shut down on 25 August 2025, so it should be
+  replaced. Check the feature claims on the cards from time to time. If you add
+  AdSense, check its rules and any rules that apply to promoting financial
+  services where your visitors are.
+
 ## How video conversion works
 
 - **Split engine file.** Cloudflare Pages rejects files over 25 MiB, and the

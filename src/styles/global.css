@@ -140,6 +140,35 @@
 
   .ad-slot { @apply flex items-center justify-center rounded-xl border border-dashed border-line font-mono text-[10px] tracking-widest text-muted uppercase; }
 
+  /* ---------- Calculator tables ---------- */
+  .money-table { @apply w-full border-collapse text-[13px]; }
+  .money-table th, .money-table td { @apply border-b border-line px-1 py-2 text-right align-top first:pl-0 last:pr-0; }
+  .money-table th:first-child { @apply text-left; }
+  .money-table thead th { @apply text-[10px] font-medium tracking-wide text-muted uppercase sm:text-[11px]; }
+  .money-table tbody th { @apply font-medium; }
+  .money-table td { @apply font-mono whitespace-nowrap tabular-nums; }
+
+  /* On phones, columns are too narrow for naira amounts, so each row is stacked.
+     A figure must never be split over two lines. */
+  @media (max-width: 639px) {
+    .money-table, .money-table tbody, .money-table thead { display: block; }
+    .money-table tr { @apply grid grid-cols-2 gap-x-3 border-b border-line py-2; }
+    .money-table th, .money-table td { @apply border-0 p-0; }
+    .money-table td { @apply text-xs; }
+
+    /* Take-home table: the item name, then month and year side by side. */
+    .pay-table tbody th { @apply col-span-2 mb-1 text-left; }
+    .pay-table thead th:first-child { display: none; }
+    .pay-table td:nth-of-type(1), .pay-table thead th:nth-child(2) { @apply text-left; }
+
+    /* Band table: band and rate, then the two amounts with their labels. */
+    .band-table thead { @apply sr-only; }
+    .band-table tbody th { @apply text-left; }
+    .band-table td[data-label] { @apply mt-1; }
+    .band-table td[data-label]::before { content: attr(data-label) ' '; @apply font-sans text-muted; }
+    .band-table td[data-label='In band'] { @apply text-left; }
+  }
+
   /* ---------- FAQ accordion ---------- */
   .faq { interpolate-size: allow-keywords; @apply border-b border-line; }
   .faq summary { @apply flex list-none items-center justify-between gap-4 py-4 text-sm font-medium; }

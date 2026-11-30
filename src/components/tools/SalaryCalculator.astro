@@ -1,0 +1,123 @@
+---
+import AffiliateCards from '../AffiliateCards.astro';
+import { CURRENCIES } from '../../scripts/lib/salary.ts';
+
+const input = 'h-10 w-full rounded-lg border border-line bg-surface px-3 font-mono text-sm text-ink placeholder:text-muted/70 hover:border-line-strong aria-invalid:border-(--danger)';
+const rows = [
+  ['gross', 'Gross pay'],
+  ['fee', 'Transfer and withdrawal fees'],
+  ['tax', 'Estimated tax'],
+  ['net', 'Net take-home'],
+];
+const textField = (id: string) => ({ id, type: 'text' as const, inputmode: 'decimal' as const, autocomplete: 'off', disabled: true, 'aria-describedby': `${id}-error` });
+---
+
+<div class="space-y-4" data-tool="salary">
+  <noscript><p class="notice">This calculator needs JavaScript.</p></noscript>
+
+  <form class="card space-y-5" novalidate>
+    <div class="grid gap-4 sm:grid-cols-2">
+      <label class="field">
+        Currency you earn
+        <select class="select" data-currency disabled>
+          {Object.entries(CURRENCIES).map(([code, currency]) => <option value={code}>{code}: {currency.name}</option>)}
+        </select>
+      </label>
+      <label class="field">
+        Income period
+        <select class="select" data-period disabled>
+          <option value="monthly">Monthly</option>
+          <option value="annual">Annual</option>
+        </select>
+      </label>
+      <div class="field">
+        <label for="pay-amount">Income (<span data-symbol>$</span>)</label>
+        <input class={input} {...textField('pay-amount')} placeholder="e.g. 2,000" data-amount />
+        <span id="pay-amount-error" class="file-error font-normal" hidden>Enter a positive number, such as 2,000.</span>
+      </div>
+      <div class="field">
+        <label for="pay-rate" data-rate-label>Exchange rate: ₦ for 1 USD</label>
+        <input class={input} {...textField('pay-rate')} placeholder="Your provider's rate" data-rate />
+        <span id="pay-rate-error" class="file-error font-normal" hidden>Enter a positive number.</span>
+      </div>
+      <div class="field sm:col-span-2">
+        <label for="pay-fee">Transfer and withdrawal fees (%)</label>
+        <input class={input} {...textField('pay-fee')} value="0" data-fee />
+        <span id="pay-fee-error" class="file-error font-normal" hidden>Enter a percentage from 0 to 100.</span>
+        <span class="text-xs font-normal text-muted">Add up the percentage fees. This calculator does not include flat fees.</span>
+      </div>
+    </div>
+
+    <div class="border-t border-line pt-4">
+      <label class="flex items-start gap-3 text-sm font-medium">
+        <input type="checkbox" class="mt-0.5 size-4 accent-(--accent)" data-include-tax disabled />
+        <span>Include estimated Nigerian personal income tax (PAYE rates)</span>
+      </label>
+      <div class="mt-4 grid gap-4 sm:grid-cols-2" data-tax-fields hidden>
+        <div class="field">
+          <label for="pay-rent">Annual rent you pay (₦, optional)</label>
+          <input class={input} {...textField('pay-rent')} placeholder="0" data-rent />
+          <span id="pay-rent-error" class="file-error font-normal" hidden>Enter a positive number.</span>
+          <span class="text-xs font-normal text-muted">Relief is 20% of rent, up to ₦500,000.</span>
+        </div>
+        <div class="field">
+          <label for="pay-other">Other annual deductions (₦, optional)</label>
+          <input class={input} {...textField('pay-other')} placeholder="0" data-other />
+          <span id="pay-other-error" class="file-error font-normal" hidden>Enter a positive number.</span>
+          <span class="text-xs font-normal text-muted">Only what qualifies and you actually pay: pension, NHF, NHIS, life insurance or annuity premiums, and interest on a loan to develop a home you live in.</span>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <p class="status" data-prompt>Enter your income and the exchange rate to see your take-home pay in naira.</p>
+  <p class="sr-only" role="status" aria-live="polite" data-out="summary"></p>
+
+  <section class="space-y-4" data-results hidden aria-label="Results">
+    <div class="card">
+      <p class="eyebrow" data-out="headline-label"></p>
+      <p class="mt-2 font-mono text-3xl font-medium tracking-tight wrap-break-word sm:text-4xl" data-out="headline"></p>
+      <table class="money-table pay-table mt-5">
+        <thead>
+          <tr><th scope="col"><span class="sr-only">Item</span></th><th scope="col">Per month</th><th scope="col">Per year</th></tr>
+        </thead>
+        <tbody>
+          {rows.map(([key, label]) => (
+            <tr class:list={[key === 'net' && 'font-semibold']}>
+              <th scope="row">{label}</th>
+              <td data-out={`monthly-${key}`}></td>
+              <td data-out={`annual-${key}`}></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card" data-breakdown hidden>
+      <h2 class="text-sm font-semibold">Estimated annual tax breakdown</h2>
+      <dl class="mt-3 divide-y divide-line text-[13px]">
+        {[['rent-relief', 'Rent relief'], ['other-deductions', 'Other deductions'], ['chargeable', 'Chargeable income'], ['total-tax', 'Estimated tax per year'], ['effective-rate', 'Tax as a share of gross pay']].map(([key, label]) => (
+          <div class="flex justify-between gap-4 py-2">
+            <dt class="text-muted">{label}</dt>
+            <dd class="font-mono" data-out={key}></dd>
+          </div>
+        ))}
+      </dl>
+      <p class="notice mt-3" data-exempt hidden>
+        Your gross income is at or below the ₦70,000 monthly minimum wage used here, so no tax is shown. Confirm that the exemption applies to you.
+      </p>
+      <table class="money-table band-table mt-4">
+        <thead>
+          <tr><th scope="col">Band</th><th scope="col">Rate</th><th scope="col">Income in band</th><th scope="col">Tax</th></tr>
+        </thead>
+        <tbody data-bands></tbody>
+      </table>
+    </div>
+  </section>
+
+  <p class="notice">
+    <strong>Estimate only, not tax or financial advice.</strong> Tax uses the Nigeria Tax Act, 2025 rates for a Nigerian tax resident, applied to gross pay converted at your rate. It does not include business expenses, credit for tax paid abroad or other personal circumstances, and the tax authority may use a different exchange rate. Self-employed people usually file a self-assessment instead of having PAYE deducted. Check your position with the tax authority or a qualified adviser.
+  </p>
+
+  <AffiliateCards />
+</div>

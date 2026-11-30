@@ -13,6 +13,7 @@ const loaders = {
   'resize-image': () => import('./tools/resize-image.ts'),
   passport: () => import('./tools/passport-photo.ts'),
   heic: () => import('./tools/heic-to-jpg.ts'),
+  salary: () => import('./tools/salary-calculator.ts'),
 };
 
 const root = document.querySelector<HTMLElement>('[data-tool]');
@@ -20,7 +21,8 @@ if (root) {
   loaders[root.dataset.tool as keyof typeof loaders]()
     .then((module) => {
       module.default(root);
-      root.querySelector<HTMLInputElement>('input[type="file"]')!.disabled = false;
+      const picker = root.querySelector<HTMLInputElement>('input[type="file"]');
+      if (picker) picker.disabled = false; // The calculator has no file picker.
       root.dataset.ready = 'true';
       // Files chosen on the homepage, if this visit came from there.
       takeHandoff(location.pathname.replace(/^\/|\/$|\.html$/g, ''))

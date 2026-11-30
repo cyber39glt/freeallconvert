@@ -11,7 +11,7 @@ page.on('pageerror', (e) => errors.push(e.message));
 let failures = 0;
 const check = (ok, label, extra = '') => { if (!ok) failures++; console.log(`${ok ? 'PASS' : 'FAIL'}  ${label} ${extra}`); };
 
-const slugs = ['', 'image-compressor', 'image-converter', 'webp-to-png', 'jpg-to-webp', 'png-to-jpg', 'resize-image-to-50kb', 'passport-photo-resizer', 'heic-to-jpg', 'compress-pdf-to-100kb', 'compress-pdf-to-200kb', 'merge-pdf', 'images-to-pdf', 'pdf-to-jpg', 'word-to-pdf', 'pdf-to-word', 'mp4-to-mp3', 'video-converter', 'privacy'];
+const slugs = ['', 'image-compressor', 'image-converter', 'webp-to-png', 'jpg-to-webp', 'png-to-jpg', 'resize-image-to-50kb', 'passport-photo-resizer', 'heic-to-jpg', 'compress-pdf-to-100kb', 'compress-pdf-to-200kb', 'merge-pdf', 'images-to-pdf', 'pdf-to-jpg', 'word-to-pdf', 'pdf-to-word', 'mp4-to-mp3', 'video-converter', 'usd-to-ngn-remote-salary-calculator', 'privacy'];
 const badge = '100% Local File Processing — Your files never leave your browser';
 const bad = [];
 for (const width of [1280, 360]) {
@@ -55,7 +55,7 @@ await page.screenshot({ path: 'privacy.png' });
 await page.goto(`${BASE}/`);
 await page.locator('footer').screenshot({ path: 'footer.png' });
 const sitemap = await (await page.request.get(`${BASE}/sitemap.xml`)).text();
-check(sitemap.includes('<loc>https://example.com/privacy</loc>') && sitemap.match(/<loc>/g).length === 19 && slugs.every((slug) => sitemap.includes(`<loc>https://example.com/${slug}</loc>`)), 'sitemap lists every page (19 addresses)');
+check(sitemap.includes('<loc>https://example.com/privacy</loc>') && sitemap.match(/<loc>/g).length === 20 && slugs.every((slug) => sitemap.includes(`<loc>https://example.com/${slug}</loc>`)), 'sitemap lists every page (20 addresses)');
 check(external.length === 0 && errors.length === 0, 'no outside requests or script errors while browsing', [...external, ...errors].join(' '));
 console.log(`${failures} failure(s)`);
 await browser.close();

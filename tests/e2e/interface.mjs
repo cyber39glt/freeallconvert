@@ -33,7 +33,7 @@ await shot('home-light-full', { fullPage: true });
 
 await page.keyboard.press('Control+k');
 check(await page.evaluate(() => document.activeElement.id === 'tool-search'), 'Ctrl+K focuses search');
-for (const [key, count] of [['images', 8], ['pdf', 5], ['docs', 2], ['media', 2], ['all', 17]]) {
+for (const [key, count] of [['images', 8], ['pdf', 5], ['docs', 2], ['media', 2], ['finance', 1], ['all', 18]]) {
   await page.click(`[data-filter="${key}"]`);
   const n = await visibleCards();
   check(n === count && (await page.getAttribute(`[data-filter="${key}"]`, 'aria-pressed')) === 'true', `filter pill "${key}" shows ${count}`, `got ${n}`);

@@ -1,7 +1,7 @@
 // One entry per tool page. The homepage, tool pages and sitemap are built from this list.
 
-export type Category = 'Images' | 'PDF' | 'Word & Docs' | 'Video & Audio';
-export const CATEGORIES: Category[] = ['Images', 'PDF', 'Word & Docs', 'Video & Audio'];
+export type Category = 'Images' | 'PDF' | 'Word & Docs' | 'Video & Audio' | 'Finance & Calculators';
+export const CATEGORIES: Category[] = ['Images', 'PDF', 'Word & Docs', 'Video & Audio', 'Finance & Calculators'];
 
 export type ToolKind =
   | 'image'
@@ -14,6 +14,7 @@ export type ToolKind =
   | 'resize-image'
   | 'passport'
   | 'heic'
+  | 'salary'
   | 'media';
 
 export interface Tool {
@@ -409,10 +410,33 @@ export const TOOLS: Tool[] = [
       { question: 'What if the converter does not start?', answer: 'Update your browser and check your connection. Some strict privacy or lockdown modes block WebAssembly, which the converter needs.' },
     ],
   },
+  {
+    slug: 'usd-to-ngn-remote-salary-calculator',
+    kind: 'salary',
+    category: 'Finance & Calculators',
+    name: 'USD to NGN Remote Worker Salary & Tax Calculator',
+    summary: 'See your remote pay in naira after fees, with an optional Nigerian tax estimate.',
+    keywords: 'usd gbp eur naira ngn dollar pound euro paye income tax freelancer take-home pay exchange rate finance',
+    title: 'USD to NGN Salary & Tax Calculator for Remote Work',
+    description: 'Convert USD, GBP or EUR pay to naira, subtract transfer fees and estimate Nigerian income tax under the 2025 Tax Act. Free and private.',
+    steps: [
+      { title: 'Enter your income', text: 'Choose USD, GBP or EUR, pick monthly or annual, and type your pay.' },
+      { title: 'Set your rate and fees', text: 'Enter the naira rate your provider offers and the total percentage it charges.' },
+      { title: 'Review your take-home pay', text: 'See gross and net pay in naira. Switch on the tax estimate to see a band-by-band breakdown.' },
+    ],
+    faqs: [
+      { question: 'How is the Nigerian income tax estimated?', answer: 'It follows the Nigeria Tax Act, 2025, which took effect on 1 January 2026. After eligible deductions, yearly income is taxed at 0% on the first ₦800,000, then 15% on the next ₦2.2 million, 18% on the next ₦9 million, 21% on the next ₦13 million, 23% on the next ₦25 million and 25% above ₦50 million. Rent relief is 20% of annual rent, up to ₦500,000.' },
+      { question: 'Do remote workers in Nigeria pay tax on foreign income?', answer: 'The Act taxes the income of Nigerian tax residents wherever it arises, even if the money is not brought into Nigeria. Tax already paid in another country may qualify for a credit, which this calculator does not work out. PAYE is tax deducted by an employer. Freelancers and others without PAYE usually file a self-assessment. Ask the tax authority or a qualified adviser about your case.' },
+      { question: 'Which exchange rate should I use?', answer: 'For take-home pay, use the rate your bank or payment provider will actually give you. This site does not fetch live rates. For tax purposes, the authority may use a different rate, so your real tax can differ from this estimate.' },
+      { question: 'Does the calculator save or send my salary?', answer: 'No. The calculation runs in your browser. The calculator does not store the figures you type or send them to a server, and they are not added to the affiliate links.' },
+    ],
+  },
 ];
 
 /** The "Related Tools" links on each page, most relevant first. */
 export const RELATED: Record<string, string[]> = {
+  // Handy for freelancers who also send invoices and documents.
+  'usd-to-ngn-remote-salary-calculator': ['pdf-to-word', 'word-to-pdf', 'compress-pdf-to-200kb', 'merge-pdf'],
   'compress-pdf-to-200kb': ['compress-pdf-to-100kb', 'merge-pdf', 'images-to-pdf', 'pdf-to-word'],
   'compress-pdf-to-100kb': ['compress-pdf-to-200kb', 'merge-pdf', 'pdf-to-jpg', 'resize-image-to-50kb'],
   'heic-to-jpg': ['resize-image-to-50kb', 'passport-photo-resizer', 'image-converter', 'images-to-pdf'],

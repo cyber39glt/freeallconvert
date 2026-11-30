@@ -1,0 +1,36 @@
+---
+import Icon from './Icon.astro';
+import { AFFILIATE_OFFERS, SITE_NAME } from '../config';
+---
+
+<section class="pt-4" aria-labelledby="receive-payments">
+  <h2 id="receive-payments" class="text-lg font-semibold tracking-tight">Receive foreign payments in Nigeria</h2>
+  <!-- The disclosure comes before the buttons, so it is seen before any click. -->
+  <p class="mt-2 text-[13px] leading-relaxed text-muted" data-disclosure>
+    <strong class="text-ink">Affiliate disclosure:</strong> the links below are referral links. {SITE_NAME} may earn a reward if you sign up through them. This does not change the calculator's results.
+  </p>
+
+  <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+    {AFFILIATE_OFFERS.map((offer) => (
+      <li class="card flex flex-col" data-offer={offer.id}>
+        <h3 class="text-base font-semibold tracking-tight">{offer.name}</h3>
+        <p class="mt-1 text-[13px] text-muted">{offer.summary}</p>
+        <dl class="mt-4 mb-5 divide-y divide-line text-[13px]">
+          {offer.facts.map(([term, value]) => (
+            <div class="flex justify-between gap-3 py-2">
+              <dt class="shrink-0 text-muted">{term}</dt>
+              <dd class="text-right font-medium">{value}</dd>
+            </div>
+          ))}
+        </dl>
+        <a class="btn-primary mt-auto w-full" href={offer.url} target="_blank" rel="noopener noreferrer sponsored">
+          {offer.action} <Icon name="arrowRight" size={14} /><span class="sr-only"> (affiliate link, opens in a new tab)</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <p class="mt-3 text-xs leading-relaxed text-muted">
+    These are separate companies. Features, eligibility, fees and exchange rates can change, so check them on the provider's own site before you sign up. This is not a recommendation of one over the other.
+  </p>
+</section>

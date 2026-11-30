@@ -29,3 +29,24 @@ export const THIRD_PARTY = [
   { name: 'JetBrains Mono', use: 'typeface for file sizes and formats', license: 'SIL Open Font License 1.1', url: 'https://github.com/JetBrains/JetBrainsMono', notice: '/font-licenses/jetbrains-mono.txt', main: false },
   { name: 'Tailwind CSS', use: 'styling', license: 'MIT', url: 'https://github.com/tailwindlabs/tailwindcss', main: false },
 ];
+
+// Referral links shown under the salary calculator. To change a link, edit "url".
+// Only describe features here that the provider currently offers.
+export const AFFILIATE_OFFERS = [
+  {
+    id: 'grey',
+    name: 'Grey',
+    url: 'https://greyapp.page.link/jixhVD5wH6mdykEY7',
+    summary: 'Foreign currency accounts for getting paid from abroad.',
+    facts: [['Account currencies', 'USD, GBP, EUR'], ['Naira', 'Conversion available'], ['Fees and rates', 'Check with Grey']],
+    action: 'Visit Grey',
+  },
+  {
+    id: 'raenest',
+    name: 'Raenest (formerly Geegpay)',
+    url: 'https://referral.raenest.com/WzbV/i?referral_code=ausn726346',
+    summary: 'Accounts for receiving international payments.',
+    facts: [['Account currencies', 'USD, GBP, EUR'], ['Naira', 'Conversion available'], ['Fees and rates', 'Check with Raenest']],
+    action: 'Sign up with Raenest',
+  },
+];

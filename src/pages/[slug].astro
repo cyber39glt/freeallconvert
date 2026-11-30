@@ -14,6 +14,7 @@ import CompressPdfTool from '../components/tools/CompressPdfTool.astro';
 import ResizeImageTool from '../components/tools/ResizeImageTool.astro';
 import PassportTool from '../components/tools/PassportTool.astro';
 import HeicTool from '../components/tools/HeicTool.astro';
+import SalaryCalculator from '../components/tools/SalaryCalculator.astro';
 import { SITE_NAME } from '../config';
 import { RELATED, TOOLS, type Tool } from '../data/tools';
 import { CATEGORY_UI, TOOL_UI } from '../data/ui';
@@ -40,7 +41,8 @@ const schema = {
       name: tool.name,
       description: tool.description,
       url,
-      applicationCategory: isMultimedia ? 'MultimediaApplication' : 'UtilitiesApplication',
+      applicationCategory:
+        tool.kind === 'salary' ? 'FinanceApplication' : isMultimedia ? 'MultimediaApplication' : 'UtilitiesApplication',
       operatingSystem: 'Any',
       browserRequirements: 'Requires JavaScript and a modern web browser',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -57,13 +59,22 @@ const schema = {
   ],
 };
 
-const specs = [
-  ['Input', ui.formats.join(', ')],
-  ['Output', ui.output],
-  ['Size limit', ui.limit],
-  ['Processing', 'In your browser'],
-  ['Price', 'Free, no account'],
-];
+const specs =
+  tool.kind === 'salary'
+    ? [
+        ['Currencies', 'USD, GBP, EUR to NGN'],
+        ['Tax rules', 'Nigeria Tax Act, 2025'],
+        ['Exchange rate', 'You enter it; not live'],
+        ['Processing', 'In your browser'],
+        ['Price', 'Free, no account'],
+      ]
+    : [
+        ['Input', ui.formats.join(', ')],
+        ['Output', ui.output],
+        ['Size limit', ui.limit],
+        ['Processing', 'In your browser'],
+        ['Price', 'Free, no account'],
+      ];
 ---
 
 <Base title={`${tool.title} | ${SITE_NAME}`} description={tool.description} path={path} schema={schema}>
@@ -98,6 +109,7 @@ const specs = [
         {tool.kind === 'resize-image' && <ResizeImageTool />}
         {tool.kind === 'passport' && <PassportTool />}
         {tool.kind === 'heic' && <HeicTool />}
+        {tool.kind === 'salary' && <SalaryCalculator />}
       </div>
 
       <aside aria-label="Tool details and advertisement" class="space-y-4">

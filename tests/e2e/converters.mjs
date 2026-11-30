@@ -66,7 +66,7 @@ const leaks = (buf) => buf.includes('SECRET-GPS-MARKER') || buf.includes('Exif\0
 
 // ---- Homepage ----
 await page.goto(BASE);
-check((await page.locator('[data-search]:visible').count()) === 17, 'home: 17 tool cards');
+check((await page.locator('[data-search]:visible').count()) === 18, 'home: 18 tool cards');
 await page.fill('#tool-search', 'mp3');
 check((await page.locator('[data-search]:visible').count()) === 1, 'home: search "mp3" shows 1');
 check((await page.locator('[data-category]:visible').count()) === 1, 'home: empty categories hidden');
@@ -281,7 +281,7 @@ problems.splice(0);
 
 // ---- Mobile layout and SEO on every page ----
 await page.setViewportSize({ width: 360, height: 740 });
-const slugs = ['', 'image-compressor', 'image-converter', 'webp-to-png', 'jpg-to-webp', 'png-to-jpg', 'resize-image-to-50kb', 'passport-photo-resizer', 'heic-to-jpg', 'compress-pdf-to-100kb', 'compress-pdf-to-200kb', 'merge-pdf', 'images-to-pdf', 'pdf-to-jpg', 'word-to-pdf', 'pdf-to-word', 'mp4-to-mp3', 'video-converter'];
+const slugs = ['', 'image-compressor', 'image-converter', 'webp-to-png', 'jpg-to-webp', 'png-to-jpg', 'resize-image-to-50kb', 'passport-photo-resizer', 'heic-to-jpg', 'compress-pdf-to-100kb', 'compress-pdf-to-200kb', 'merge-pdf', 'images-to-pdf', 'pdf-to-jpg', 'word-to-pdf', 'pdf-to-word', 'mp4-to-mp3', 'video-converter', 'usd-to-ngn-remote-salary-calculator'];
 const titles = new Set(), descriptions = new Set();
 for (const slug of slugs) {
   await page.goto(slug ? `${BASE}/${slug}` : BASE);
@@ -303,7 +303,7 @@ for (const slug of slugs) {
     (slug ? (() => { const [app, faq] = info.ld['@graph']; return app['@type'] === 'SoftwareApplication' && faq['@type'] === 'FAQPage' && info.faqs === 4 && app.name === info.heading && JSON.stringify(faq.mainEntity.map((q) => q.name)) === JSON.stringify(info.questions) && info.related.length >= 3 && info.related.every((h) => slugs.includes(h.slice(1))); })() : true);
   check(ok, `page /${slug}: mobile fit + SEO`, ok ? '' : JSON.stringify(info));
 }
-check(titles.size === 18 && descriptions.size === 18, 'titles and descriptions are unique');
+check(titles.size === 19 && descriptions.size === 19, 'titles and descriptions are unique');
 await page.goto(`${BASE}/image-converter`);
 await page.screenshot({ path: 'mobile.png', fullPage: true });
 
