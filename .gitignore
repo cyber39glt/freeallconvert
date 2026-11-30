@@ -6,6 +6,10 @@ dist/
 # Copied from node_modules by scripts/copy-assets.mjs
 public/ffmpeg/
 public/pdfjs/
+public/font-licenses/
+
+# Screenshots and files made by the browser tests
+tests/e2e/output/
 
 .env
 .env.*

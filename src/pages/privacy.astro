@@ -37,7 +37,7 @@ const link = 'text-link';
 
     <section>
       <h2>Fonts</h2>
-      <p>This site loads its fonts, Inter and JetBrains Mono, from Google Fonts. When a page loads, your browser requests them from Google's servers (fonts.googleapis.com and fonts.gstatic.com). Google therefore receives technical information such as your IP address and browser type. Your files are not part of these requests. See <a class={link} href="https://developers.google.com/fonts/faq/privacy" target="_blank" rel="noopener noreferrer">Google Fonts privacy information</a>.</p>
+      <p>The fonts used on this site, Inter and JetBrains Mono, are served from this website. Loading them does not send any request to a separate font service.</p>
     </section>
 
     <section>
@@ -92,7 +92,7 @@ const link = 'text-link';
       <p>The source code written for {SITE_NAME} is available under the <a class={link} href={`${REPO_URL}/blob/main/LICENSE`} target="_blank" rel="noopener noreferrer">MIT License</a>. That license does not cover the third-party software below, which keeps its own license.</p>
       <ul>
         {THIRD_PARTY.map((library) => (
-          <li><a class={link} href={library.url} target="_blank" rel="noopener noreferrer">{library.name}</a>: {library.use}. License: {library.license}.</li>
+          <li><a class={link} href={library.url} target="_blank" rel="noopener noreferrer">{library.name}</a>: {library.use}. License: {library.license}.{'notice' in library && <> <a class={link} href={library.notice}>Read the license</a>.</>}</li>
         ))}
       </ul>
       <p>The video tools include an FFmpeg engine licensed under GPL-2.0-or-later. See its <a class={link} href="/ffmpeg/NOTICE.txt">license notice and source link</a>. This list shows the main libraries. Other packages they depend on have their own licenses.</p>

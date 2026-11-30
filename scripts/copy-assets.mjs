@@ -47,4 +47,12 @@ for (const folder of ['cmaps', 'standard_fonts', 'wasm', 'iccs']) {
   await cp(join(modules, 'pdfjs-dist', folder), join(pdfOut, folder), { recursive: true });
 }
 
+// The font license requires its text to be shared along with the font files.
+const licenseOut = join(root, 'public', 'font-licenses');
+await rm(licenseOut, { recursive: true, force: true });
+await mkdir(licenseOut, { recursive: true });
+for (const font of ['inter', 'jetbrains-mono']) {
+  await cp(join(modules, '@fontsource-variable', font, 'LICENSE'), join(licenseOut, `${font}.txt`));
+}
+
 console.log(`Assets ready: FFmpeg ${version} in ${parts.length} parts, plus pdf.js data.`);

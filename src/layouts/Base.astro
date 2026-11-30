@@ -1,4 +1,7 @@
 ---
+// Fonts are bundled with the site, so no visitor request goes to a font service.
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/jetbrains-mono/wght.css';
 import '../styles/global.css';
 import AdSlot from '../components/AdSlot.astro';
 import Footer from '../components/Footer.astro';
@@ -16,7 +19,6 @@ const { title, description, path, schema, noindex = false } = Astro.props;
 const canonical = new URL(path, Astro.site).href;
 // "<" is escaped so the JSON can never close the script tag early.
 const jsonLd = schema && JSON.stringify(schema).replace(/</g, '\\u003c');
-const FONTS = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap';
 ---
 
 <!doctype html>
@@ -43,9 +45,6 @@ const FONTS = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;7
         document.documentElement.classList.toggle('dark', saved === 'dark');
       })();
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href={FONTS} />
     {jsonLd && <script is:inline type="application/ld+json" set:html={jsonLd} />}
   </head>
   <body class="flex min-h-screen flex-col">

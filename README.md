@@ -29,9 +29,24 @@ Then open http://localhost:4321.
 | `npm run build` | Builds the site into `dist/` and checks file sizes |
 | `npm run preview` | Serves the built site |
 | `npm test` | Runs the unit tests |
+| `npm run test:e2e` | Builds the site and tests it in a real browser |
 | `npm run check` | Type-checks the project |
 
 You may see `EBADENGINE` warnings during install on Node 22.12. The build works.
+
+## Browser tests
+
+`npm run test:e2e` builds the site, starts a local server and checks the
+converters, interface, footer and privacy page in a real browser. It creates its
+own test files and fails if the site makes a request to another website.
+
+- It uses a browser already on your computer: Microsoft Edge on Windows and
+  Google Chrome elsewhere. Set `E2E_BROWSER` to `chrome` or `msedge` to change it.
+- It takes a few minutes. Screenshots are saved in `tests/e2e/output/`.
+- It rebuilds `dist/` with the placeholder address `https://example.com`. Run
+  `npm run build` with your own `SITE_URL` before deploying a build by hand.
+- It has only been run on Windows with Edge. It does not test Cloudflare's
+  redirect rules.
 
 ## Deploy to Cloudflare Pages
 
@@ -139,10 +154,9 @@ some countries. The other libraries have their own, more permissive licenses.
   `src/styles/global.css` define the light and dark themes. Light is the default.
 - **Icons, card taglines, format badges and spec cards:** `src/data/icons.ts`
   and `src/data/ui.ts`
-- **Fonts:** Inter and JetBrains Mono load from Google Fonts in
-  `src/layouts/Base.astro`. This is the site's only request to another website,
-  and `/privacy` discloses it. If you change or self-host the fonts, update that
-  page. Rules in some places, including the EU, may favor self-hosting.
+- **Fonts:** Inter and JetBrains Mono are bundled with the site through the
+  `@fontsource-variable` packages, so loading them contacts no other website.
+  The build publishes their licenses in `/font-licenses/`.
 - **Site name, badge, support links and credits:** `src/config.ts`
 - **Tool titles, descriptions, steps and FAQs:** `src/data/tools.ts`. The
   homepage, tool pages and sitemap are built from this list.
