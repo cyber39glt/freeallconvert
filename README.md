@@ -113,11 +113,19 @@ Before you turn on AdSense:
   converters, so in principle they can access what is on that page. The
   converters do not upload files, but you cannot control third-party code.
   Review the badge wording in `src/config.ts` with that in mind.
-- **Required pages.** AdSense expects a privacy policy. Visitors in the EEA, UK
-  and Switzerland also need a consent prompt. Neither is included.
+- **Privacy policy.** `/privacy` (`src/pages/privacy.astro`) discloses ad and
+  analytics cookies. Check that it matches the services you actually add, then
+  update its "Last updated" date. It is a starting point, not legal advice.
+- **Consent.** No consent prompt is included. Visitors in the EEA, UK and
+  Switzerland need one before personalized ads. Google requires a certified
+  consent tool for AdSense there.
 - Add an `ads.txt` file to `public/` when AdSense gives you one.
 
 ## Licenses
+
+The site's own source code is available under the [MIT License](LICENSE). It
+does not cover third-party software. The footer and `/privacy#licenses` credit
+the main libraries; edit that list in `src/config.ts`.
 
 The video tools ship `@ffmpeg/core`, which is licensed **GPL-2.0-or-later**.
 You are distributing it when you host this site. The build adds a notice with
@@ -127,7 +135,7 @@ some countries. The other libraries have their own, more permissive licenses.
 
 ## Change or add things
 
-- **Site name and badge:** `src/config.ts`
+- **Site name, badge, support links and credits:** `src/config.ts`
 - **Tool titles, descriptions, steps and FAQs:** `src/data/tools.ts`. The
   homepage, tool pages and sitemap are built from this list.
 - **Response headers:** `public/_headers`

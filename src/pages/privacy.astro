@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import { REPO_URL, SITE_NAME, THIRD_PARTY } from '../config';
+
+// Update this date whenever the policy changes, for example when ads are added.
+const UPDATED = { iso: '2026-11-30', text: '30 November 2026' };
+const title = `Privacy Policy | ${SITE_NAME}`;
+const description = `How ${SITE_NAME} handles your data: files are processed in your browser and never uploaded. Learn about cookies, ads, analytics and your choices.`;
+const link = 'text-indigo-700 underline underline-offset-2 dark:text-indigo-300';
+---
+
+<Base title={title} description={description} path="/privacy">
+  <article class="space-y-8 leading-relaxed [&_h2]:mb-2 [&_h2]:text-xl [&_h2]:font-bold [&_li]:mt-1 [&_p+p]:mt-3 [&_ul]:mt-2 [&_ul]:list-disc [&_ul]:pl-6">
+    <header>
+      <h1 class="text-3xl font-bold tracking-tight">Privacy Policy</h1>
+      <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Last updated: <time datetime={UPDATED.iso}>{UPDATED.text}</time></p>
+    </header>
+
+    <section>
+      <h2>The short version</h2>
+      <ul>
+        <li>Your files are converted on your own device. The conversion tools do not upload them to any server.</li>
+        <li>You do not need an account, and the tools do not ask for your name or email address.</li>
+        <li>Advertising and analytics services may use cookies, as described below.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Your files</h2>
+      <p>All file conversions happen 100% locally in your web browser. The images, PDFs, Word documents, videos and audio you choose are read and processed on your device, with zero server uploads. We do not receive, store or view them or the converted results, and we do not send them to advertising or analytics providers.</p>
+      <p>To run the tools, your browser downloads program files from this website, such as the video converter. This brings code to your device. It does not send your files anywhere.</p>
+    </section>
+
+    <section>
+      <h2>Information stored on your device</h2>
+      <p>If you use the light or dark mode button, your choice is saved in your browser's local storage. You can remove it by clearing this site's data in your browser settings.</p>
+    </section>
+
+    <section>
+      <h2>Hosting</h2>
+      <p>This website is hosted on Cloudflare. Like any web host, Cloudflare processes technical information needed to deliver and protect the site, such as your IP address, browser type, the pages requested and the time of each request. It may also set cookies needed for security. See the <a class={link} href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare Privacy Policy</a>.</p>
+    </section>
+
+    <section>
+      <h2>Advertising and cookies</h2>
+      <p>This site may show ads from third-party advertising networks, such as Google AdSense. When ads are shown:</p>
+      <ul>
+        <li>Third-party vendors, including Google, use cookies to serve ads based on your previous visits to this website or other websites.</li>
+        <li>Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and other sites on the Internet.</li>
+        <li>These providers may also use web beacons, IP addresses and other identifiers to deliver ads, measure how they perform and prevent fraud.</li>
+      </ul>
+      <p>You can turn off personalized advertising from Google in <a class={link} href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>. You can also opt out of some other vendors' use of cookies for personalized advertising at <a class={link} href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">aboutads.info</a>. Opting out does not remove ads. It means they are less tailored to you.</p>
+      <p>To learn more, read <a class={link} href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses information from sites or apps that use its services</a>.</p>
+    </section>
+
+    <section>
+      <h2>Analytics</h2>
+      <p>We may use basic analytics to learn which pages are visited and how the site performs. An analytics service may use cookies or similar technology and collect information such as your device and browser type, approximate location, the pages you view and how you reached the site.</p>
+    </section>
+
+    <section>
+      <h2>Third-party code</h2>
+      <p>Advertising and analytics scripts come from other companies and run in your browser as part of the page. What they collect is handled under those companies' own privacy policies. Our conversion tools do not give them your files.</p>
+    </section>
+
+    <section>
+      <h2>Your choices and rights</h2>
+      <p>You can block or delete cookies in your browser settings. The conversion tools do not depend on advertising or analytics cookies. Depending on where you live, privacy laws may give you rights over your personal information, such as asking to see or delete it, or objecting to how it is used. Where the law requires your consent for cookies, you have the right to refuse or withdraw it.</p>
+    </section>
+
+    <section>
+      <h2>Links to other sites</h2>
+      <p>This site links to other websites, including GitHub and our support pages on Selar and Paystack. Their own privacy policies apply when you visit them. Payments are made on those services, not on this website.</p>
+    </section>
+
+    <section>
+      <h2>Changes and contact</h2>
+      <p>We may update this policy, and will change the date above when we do. For questions, <a class={link} href={`${REPO_URL}/issues`} target="_blank" rel="noopener noreferrer">open an issue on GitHub</a>. Issues are public, so do not include personal or sensitive information.</p>
+    </section>
+
+    <section id="licenses" class="scroll-mt-4">
+      <h2>Licenses and open-source credits</h2>
+      <p>The source code written for {SITE_NAME} is available under the <a class={link} href={`${REPO_URL}/blob/main/LICENSE`} target="_blank" rel="noopener noreferrer">MIT License</a>. That license does not cover the third-party software below, which keeps its own license.</p>
+      <ul>
+        {THIRD_PARTY.map((library) => (
+          <li><a class={link} href={library.url} target="_blank" rel="noopener noreferrer">{library.name}</a>: {library.use}. License: {library.license}.</li>
+        ))}
+      </ul>
+      <p>The video tools include an FFmpeg engine licensed under GPL-2.0-or-later. See its <a class={link} href="/ffmpeg/NOTICE.txt">license notice and source link</a>. This list shows the main libraries. Other packages they depend on have their own licenses.</p>
+    </section>
+  </article>
+</Base>

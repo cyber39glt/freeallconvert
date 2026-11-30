@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import AdSlot from '../components/AdSlot.astro';
+import Footer from '../components/Footer.astro';
 import { PRIVACY_BADGE, SITE_NAME } from '../config';
 
 interface Props {
@@ -72,12 +73,7 @@ const jsonLd = schema && JSON.stringify(schema).replace(/</g, '\\u003c');
       </div>
     </div>
 
-    <footer class="border-t border-slate-200 px-4 py-6 text-center text-sm text-slate-600 dark:border-slate-800 dark:text-slate-400">
-      <p>{SITE_NAME}: free file tools that run on your device. No signup.</p>
-      <p class="mt-1">
-        Video and audio tools use FFmpeg (<a class="underline" href="/ffmpeg/NOTICE.txt">license and source</a>).
-      </p>
-    </footer>
+    <Footer />
 
     <script>
       const toggle = document.getElementById('theme-toggle')!;

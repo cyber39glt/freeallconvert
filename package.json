@@ -34,5 +34,6 @@
     "preview": "astro preview",
     "check": "astro check",
     "test": "node --experimental-strip-types --test tests/*.test.mjs"
-  }
+  },
+  "license": "MIT"
 }
