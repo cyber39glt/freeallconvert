@@ -15,6 +15,10 @@ import ResizeImageTool from '../components/tools/ResizeImageTool.astro';
 import PassportTool from '../components/tools/PassportTool.astro';
 import HeicTool from '../components/tools/HeicTool.astro';
 import SalaryCalculator from '../components/tools/SalaryCalculator.astro';
+import EditPdfTool from '../components/tools/EditPdfTool.astro';
+import SplitPdfTool from '../components/tools/SplitPdfTool.astro';
+import RotatePdfTool from '../components/tools/RotatePdfTool.astro';
+import ProtectPdfTool from '../components/tools/ProtectPdfTool.astro';
 import { SITE_NAME } from '../config';
 import { RELATED, TOOLS, type Tool } from '../data/tools';
 import { CATEGORY_UI, TOOL_UI } from '../data/ui';
@@ -31,6 +35,7 @@ const ui = TOOL_UI[tool.slug]!;
 const path = `/${tool.slug}`;
 const url = new URL(path, Astro.site).href;
 const related = RELATED[tool.slug]!.map((slug) => TOOLS.find((other) => other.slug === slug)!);
+const heading = tool.heading ?? tool.name;
 const isMultimedia = tool.category === 'Images' || tool.category === 'Video & Audio';
 
 const schema = {
@@ -38,7 +43,7 @@ const schema = {
   '@graph': [
     {
       '@type': 'SoftwareApplication',
-      name: tool.name,
+      name: heading,
       description: tool.description,
       url,
       applicationCategory:
@@ -90,7 +95,7 @@ const specs =
           <Icon name={ui.icon} size={24} />
         </span>
         <div>
-          <h1 class="text-3xl font-bold tracking-[-0.02em]">{tool.name}</h1>
+          <h1 class="text-3xl font-bold tracking-[-0.02em] text-balance">{heading}</h1>
           <p class="mt-1.5 text-[15px] text-muted">{tool.summary}</p>
         </div>
       </div>
@@ -110,6 +115,10 @@ const specs =
         {tool.kind === 'passport' && <PassportTool />}
         {tool.kind === 'heic' && <HeicTool />}
         {tool.kind === 'salary' && <SalaryCalculator />}
+        {tool.kind === 'edit-pdf' && <EditPdfTool />}
+        {tool.kind === 'split-pdf' && <SplitPdfTool />}
+        {tool.kind === 'rotate-pdf' && <RotatePdfTool />}
+        {tool.kind === 'protect-pdf' && <ProtectPdfTool />}
       </div>
 
       <aside aria-label="Tool details and advertisement" class="space-y-4">

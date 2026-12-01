@@ -123,6 +123,22 @@ index.
   Choosing an action passes the files to the tool page through IndexedDB, in the
   visitor's own browser, and deletes them when the tool reads them.
 
+## PDF editor, split, rotate and protect
+
+- **Redaction (`/edit-pdf`).** A black box drawn over a page leaves the text in
+  the file. So whenever there is a redaction box, `flattenWithMarks` in
+  `src/scripts/lib/pdf-export.ts` builds a **new** PDF in which **every** page is
+  an image. Do not "optimize" this by copying unmarked pages: PDF pages can share
+  text and images. `tests/e2e/pdf-tools.mjs` searches the output for the hidden
+  text, including inside compressed data. Keep that test.
+- **Added text** uses the built-in Helvetica font. Text it cannot write, such as
+  ₦ or ẹ, is saved as a small image.
+- **Split** removes internal links and form fields' hidden references first,
+  because copying them can pull other pages into the new file. It is not a
+  redaction tool.
+- **Protect** uses qpdf 12.2.0 through `@neslinesli93/qpdf-wasm`, with AES-256.
+  The result is reopened with and without the password before it is offered.
+
 ## Salary calculator
 
 `/usd-to-ngn-remote-salary-calculator` converts USD, GBP or EUR pay to naira.

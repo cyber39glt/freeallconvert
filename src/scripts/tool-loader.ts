@@ -14,6 +14,10 @@ const loaders = {
   passport: () => import('./tools/passport-photo.ts'),
   heic: () => import('./tools/heic-to-jpg.ts'),
   salary: () => import('./tools/salary-calculator.ts'),
+  'edit-pdf': () => import('./tools/edit-pdf.ts'),
+  'split-pdf': () => import('./tools/split-pdf.ts'),
+  'rotate-pdf': () => import('./tools/rotate-pdf.ts'),
+  'protect-pdf': () => import('./tools/protect-pdf.ts'),
 };
 
 const root = document.querySelector<HTMLElement>('[data-tool]');

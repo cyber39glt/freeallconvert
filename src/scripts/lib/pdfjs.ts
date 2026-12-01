@@ -5,8 +5,9 @@ import { errorMessage } from './dom.ts';
 
 GlobalWorkerOptions.workerSrc = workerUrl;
 
-export async function openPdf(file: File) {
+export async function openPdf(file: File, password?: string) {
   return getDocument({
+    password,
     data: new Uint8Array(await file.arrayBuffer()),
     cMapUrl: '/pdfjs/cmaps/',
     cMapPacked: true,

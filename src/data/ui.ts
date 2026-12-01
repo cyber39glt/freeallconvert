@@ -28,6 +28,10 @@ export const TOOL_UI: Record<string, ToolUI> = {
   'compress-pdf-to-100kb': { icon: 'compress', tagline: 'For strict upload limits.', badge: ['PDF', '≤100KB'], formats: ['PDF'], output: 'PDF, targeting 100KB or less', limit: '60 pages if pages become images' },
   'compress-pdf-to-200kb': { icon: 'compress', tagline: 'More detail, still small.', badge: ['PDF', '≤200KB'], formats: ['PDF'], output: 'PDF, targeting 200KB or less', limit: '60 pages if pages become images' },
   'usd-to-ngn-remote-salary-calculator': { icon: 'calculator', tagline: 'Remote pay in naira, after fees.', badge: ['USD', 'NGN'], formats: [], output: 'Gross and net pay in naira', limit: 'Not applicable' },
+  'edit-pdf': { icon: 'editPdf', tagline: 'Add text, sign and redact.', badge: ['PDF', 'EDIT'], formats: ['PDF'], output: 'Edited PDF', limit: 'Redaction: up to 100 pages' },
+  'split-pdf': { icon: 'split', tagline: 'Extract or separate pages.', badge: ['PDF', 'PAGES'], formats: ['PDF'], output: 'PDF, or ZIP of PDFs', limit: 'Split every page: up to 300' },
+  'rotate-pdf': { icon: 'rotateRight', tagline: 'Fix sideways pages.', badge: ['PDF', 'TURNED'], formats: ['PDF'], output: 'Rotated PDF', limit: MEMORY },
+  'protect-pdf': { icon: 'shield', tagline: 'Add a password to open it.', badge: ['PDF', 'LOCKED'], formats: ['PDF'], output: 'AES-256 encrypted PDF', limit: MEMORY },
   'merge-pdf': { icon: 'merge', tagline: 'Combine PDFs in any order.', badge: ['PDF', 'PDF'], formats: ['PDF'], output: 'One PDF', limit: MEMORY },
   'images-to-pdf': { icon: 'images', tagline: 'One image per PDF page.', badge: ['JPG/PNG', 'PDF'], formats: ['JPG', 'PNG'], output: 'One PDF', limit: MEMORY },
   'pdf-to-jpg': { icon: 'pages', tagline: 'Save each page as an image.', badge: ['PDF', 'JPG'], formats: ['PDF'], output: 'One JPG per page', limit: MEMORY },
@@ -40,7 +44,7 @@ export const TOOL_UI: Record<string, ToolUI> = {
 /** Filter keys used by the homepage pills and the header links. */
 export const CATEGORY_UI: Record<Category, { key: string; pill: string; blurb: string }> = {
   Images: { key: 'images', pill: 'Images', blurb: 'Compress, resize, convert and strip photo metadata.' },
-  PDF: { key: 'pdf', pill: 'PDF', blurb: 'Compress and merge PDFs, or move between pages and images.' },
+  PDF: { key: 'pdf', pill: 'PDF', blurb: 'Edit, split, rotate, protect, compress and merge PDFs.' },
   'Word & Docs': { key: 'docs', pill: 'Word & Docs', blurb: 'Move between Word documents and PDF.' },
   'Video & Audio': { key: 'media', pill: 'Video & Audio', blurb: 'Extract audio and convert video to MP4.' },
   'Finance & Calculators': { key: 'finance', pill: 'Finance', blurb: 'Work out what remote income is worth in naira.' },

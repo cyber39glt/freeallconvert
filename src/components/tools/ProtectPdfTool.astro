@@ -1,0 +1,34 @@
+---
+import Dropzone from '../Dropzone.astro';
+import Feedback from '../Feedback.astro';
+
+const input = 'h-10 w-full rounded-lg border border-line bg-surface px-3 text-sm';
+---
+
+<div class="space-y-4" data-tool="protect-pdf">
+  <Dropzone accept="application/pdf,.pdf" label="Drop a PDF to protect" formats={['PDF']} hint="One PDF that does not already have an open password." />
+  <ul class="queue" data-selected data-follow aria-label="Selected file" hidden></ul>
+  <div class="card grid gap-4 sm:grid-cols-2">
+    <label class="field">
+      Password to open the PDF
+      <input type="password" class={input} autocomplete="new-password" spellcheck="false" autocapitalize="off" data-password disabled />
+    </label>
+    <label class="field">
+      Type the password again
+      <input type="password" class={input} autocomplete="new-password" spellcheck="false" autocapitalize="off" data-confirm disabled />
+    </label>
+    <label class="flex items-center gap-2 text-[13px]">
+      <input type="checkbox" class="size-4 accent-(--accent)" data-reveal disabled /> Show passwords
+    </label>
+    <p class="text-xs text-muted sm:col-span-2" data-password-hint aria-live="polite"></p>
+  </div>
+  <p class="notice">
+    <strong>Encryption runs 100% on your device.</strong> Your PDF and password are not uploaded or stored. <strong>There is no way to recover a forgotten password,</strong> so keep your original file and save the password somewhere safe.
+  </p>
+  <div class="flex flex-wrap items-center gap-2">
+    <button type="button" class="btn-primary" data-convert disabled>Protect PDF</button>
+    <button type="button" class="btn-ghost h-10!" data-clear hidden>Clear</button>
+  </div>
+  <Feedback />
+  <div data-result></div>
+</div>

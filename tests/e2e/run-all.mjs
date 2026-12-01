@@ -21,7 +21,7 @@ try {
     if (attempt > 60 || server.exitCode !== null) throw new Error('The preview server did not start. Run "npm run build" first.');
     await new Promise((resolve) => setTimeout(resolve, 500));
   }
-  for (const suite of ['converters', 'new-tools', 'calculator', 'interface', 'pages']) {
+  for (const suite of ['converters', 'new-tools', 'calculator', 'pdf-tools', 'interface', 'pages']) {
     console.log(`\n=== ${suite}`);
     if ((await finished(run([`tests/e2e/${suite}.mjs`]))) !== 0) failed.push(suite);
   }

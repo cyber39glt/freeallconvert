@@ -42,7 +42,7 @@ const slugs = (...kinds) => suggestTools(kinds).map((s) => s.slug);
 
 test('suggestions match the file', () => {
   assert.deepEqual(slugs('heic'), ['heic-to-jpg']);
-  assert.deepEqual(slugs('pdf'), ['compress-pdf-to-100kb', 'compress-pdf-to-200kb', 'pdf-to-word', 'pdf-to-jpg']);
+  assert.deepEqual(slugs('pdf'), ['edit-pdf', 'split-pdf', 'rotate-pdf', 'protect-pdf', 'compress-pdf-to-100kb', 'compress-pdf-to-200kb', 'pdf-to-word', 'pdf-to-jpg']);
   assert.deepEqual(slugs('docx'), ['word-to-pdf']);
   assert.deepEqual(slugs('mp4'), ['mp4-to-mp3', 'video-converter']);
   assert.deepEqual(slugs('video'), ['video-converter']);

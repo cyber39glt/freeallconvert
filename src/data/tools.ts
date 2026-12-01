@@ -15,6 +15,10 @@ export type ToolKind =
   | 'passport'
   | 'heic'
   | 'salary'
+  | 'edit-pdf'
+  | 'split-pdf'
+  | 'rotate-pdf'
+  | 'protect-pdf'
   | 'media';
 
 export interface Tool {
@@ -22,6 +26,7 @@ export interface Tool {
   kind: ToolKind;
   category: Category;
   name: string;
+  heading?: string; // A longer <h1>, when it differs from the short name.
   summary: string; // Shown on the card and under the page heading.
   keywords: string; // Extra words the homepage search matches.
   title: string;
@@ -215,6 +220,94 @@ export const TOOLS: Tool[] = [
       { question: 'Why did a photo fail to convert?', answer: 'There are several kinds of HEIC file, and newer ones may not be readable by the converter in your browser. The file may also be damaged. You can try Safari on a recent Apple device, or export the photo as JPG from your phone.' },
       { question: 'Are Live Photos and extra images kept?', answer: 'You get one still picture for each file. Video, extra frames and depth data are not included.' },
       { question: 'Is location data kept?', answer: 'The converted file is a newly saved picture, so details such as GPS location and camera model are not copied. Your original HEIC file is not changed.' },
+    ],
+  },
+  {
+    slug: 'edit-pdf',
+    kind: 'edit-pdf',
+    category: 'PDF',
+    name: "Edit PDF",
+    heading: "Edit PDF Online Free — Add Text, Signatures & Highlights",
+    summary: "Add text, sign, highlight and redact a PDF without uploading it.",
+    keywords: "pdf editor annotate sign signature highlight redact black out fill form draw write",
+    title: "Edit PDF Online Free: Add Text, Sign & Highlight",
+    description: "Add text, draw a signature, highlight or redact a PDF in your browser. Free PDF editor with no uploads and no signup.",
+    steps: [
+      { title: "Open your PDF", text: "Drop a PDF into the box. Use the arrows to move between pages and the zoom buttons to get closer." },
+      { title: "Make your changes", text: "Choose Add text, Draw / Sign, Highlight or Redact, then click or drag on the page. Undo removes the last change on that page." },
+      { title: "Download and check", text: "Click Download PDF, then open the new file and check every page." },
+    ],
+    faqs: [
+      { question: "Does redaction really remove the text?", answer: "Yes, in the downloaded file. When there is any redaction box, every page is turned into a flat image with the boxes painted in, and a new PDF is built from those images, so the original text and objects are not copied. You lose selectable text in the whole file. Anything you did not cover stays visible, including other copies of the same information, and the file name is not redacted. Check every page before sharing. Your original file is not changed." },
+      { question: "Can I edit the text that is already in the PDF?", answer: "No. You can add new text on top of the page, draw and highlight, but not rewrite or delete existing text. A white or black mark drawn without the Redact tool does not remove what is under it." },
+      { question: "Is a drawn signature legally valid?", answer: "It depends on the document and the law where you are. This tool adds a picture of your handwriting. It is not a certificate-based digital signature, so check what the recipient accepts. Editing a PDF that is already digitally signed breaks that signature." },
+      { question: "Is my document uploaded?", answer: "No. The PDF is opened, edited and saved in your browser. The editor does not keep your work, so download it before you close the page." },
+    ],
+  },
+  {
+    slug: 'split-pdf',
+    kind: 'split-pdf',
+    category: 'PDF',
+    name: "Split PDF",
+    heading: "Split PDF Online Free — Extract Pages Instantly",
+    summary: "Extract page ranges, or split a PDF into one file per page.",
+    keywords: "split pdf extract pages separate cut range zip",
+    title: "Split PDF Online Free: Extract Pages Instantly",
+    description: "Extract page ranges like 1-3, 5 or split every page into separate PDFs in a ZIP. Works in your browser with no uploads.",
+    steps: [
+      { title: "Choose a PDF", text: "Drop a PDF into the box. The tool shows how many pages it has." },
+      { title: "Pick pages or split all", text: "Type pages such as 1-3, 5, or choose to split every page into its own file." },
+      { title: "Download", text: "Download one PDF with your chosen pages, or a ZIP of single pages." },
+    ],
+    faqs: [
+      { question: "How do I write page ranges?", answer: "Separate items with commas. Use a number for one page and a hyphen for a range, such as 1-3, 5, 8-10. Pages are saved in the order you type them, and a page listed twice is included once." },
+      { question: "Will the pages lose quality?", answer: "No. Pages are copied, not turned into images, so text and pictures are not recompressed." },
+      { question: "Do links, bookmarks and forms still work?", answer: "Bookmarks are not copied. Links to other pages inside the document are removed. Web links are usually kept. The tool tries to turn filled-in form fields into fixed page content, and tells you if it cannot keep them. Digital signatures will no longer be valid." },
+      { question: "Can I use this to remove sensitive information?", answer: "Do not rely on it. Pages can share hidden resources, so a smaller file may still contain data connected with pages you left out. To remove information from a page, use the Redact tool in Edit PDF and check the result." },
+    ],
+  },
+  {
+    slug: 'rotate-pdf',
+    kind: 'rotate-pdf',
+    category: 'PDF',
+    name: "Rotate PDF",
+    heading: "Rotate PDF Pages Online Free",
+    summary: "Turn single pages or the whole PDF and save it the right way up.",
+    keywords: "rotate pdf turn sideways upside down landscape portrait orientation",
+    title: "Rotate PDF Pages Online Free and Save",
+    description: "Rotate one page or every page 90° left, right or 180°, then download the fixed PDF. Free, private and done in your browser.",
+    steps: [
+      { title: "Add your PDF", text: "Drop a PDF into the box to see a preview of its pages." },
+      { title: "Turn the pages", text: "Rotate pages one at a time, or use the All pages buttons." },
+      { title: "Download the fixed PDF", text: "Click Download rotated PDF." },
+    ],
+    faqs: [
+      { question: "Is the rotation saved permanently?", answer: "Yes. The new orientation is saved in the downloaded PDF, so it opens that way. Your original file is not changed." },
+      { question: "Does rotating reduce quality?", answer: "No. The tool changes each page’s rotation setting. Pages are not turned into images or recompressed." },
+      { question: "Can I rotate only some pages?", answer: "Yes. Use the buttons under each page. Pages you do not touch keep their current orientation." },
+      { question: "Can I rotate a password-protected PDF?", answer: "No. Remove the password first. PDFs with encryption restrictions are not supported either." },
+    ],
+  },
+  {
+    slug: 'protect-pdf',
+    kind: 'protect-pdf',
+    category: 'PDF',
+    name: "Protect PDF",
+    heading: "Password Protect PDF Online Free — Encrypt Locally",
+    summary: "Require a password to open your PDF, using AES-256 on your device.",
+    keywords: "password protect pdf encrypt lock secure aes",
+    title: "Password Protect PDF Online Free (AES-256)",
+    description: "Add an open password to a PDF with AES-256 encryption, right in your browser. Your file and password are never uploaded.",
+    steps: [
+      { title: "Choose a PDF", text: "Drop the PDF you want to protect into the box." },
+      { title: "Set a password", text: "Type a password of at least 6 characters twice. Longer is safer." },
+      { title: "Protect and download", text: "Click Protect PDF, then download the encrypted copy." },
+    ],
+    faqs: [
+      { question: "How strong is the protection?", answer: "The file is encrypted with AES-256, the encryption in the PDF 2.0 standard, using the open-source tool qpdf. In practice, safety depends on your password. A short or common one can be guessed by trying many passwords, so use a long one that you have not used elsewhere." },
+      { question: "What if I forget the password?", answer: "This site cannot recover or reset it. Keep your original file, and save the password in a password manager or another safe place." },
+      { question: "Is my PDF or password sent anywhere?", answer: "No. Encryption runs 100% on your device in your browser. The tool does not upload or store your file or password." },
+      { question: "Will every PDF reader open it?", answer: "Current readers generally support AES-256, but some very old ones do not. Test the file with the app your recipient uses. The password controls opening the file; it does not stop someone who has opened it from copying or sharing the content." },
     ],
   },
   {
@@ -435,6 +528,10 @@ export const TOOLS: Tool[] = [
 
 /** The "Related Tools" links on each page, most relevant first. */
 export const RELATED: Record<string, string[]> = {
+  'protect-pdf': ['edit-pdf', 'merge-pdf', 'split-pdf', 'compress-pdf-to-200kb'],
+  'rotate-pdf': ['split-pdf', 'merge-pdf', 'edit-pdf', 'pdf-to-jpg'],
+  'split-pdf': ['merge-pdf', 'rotate-pdf', 'edit-pdf', 'compress-pdf-to-200kb'],
+  'edit-pdf': ['protect-pdf', 'split-pdf', 'rotate-pdf', 'merge-pdf'],
   // Handy for freelancers who also send invoices and documents.
   'usd-to-ngn-remote-salary-calculator': ['pdf-to-word', 'word-to-pdf', 'compress-pdf-to-200kb', 'merge-pdf'],
   'compress-pdf-to-200kb': ['compress-pdf-to-100kb', 'merge-pdf', 'images-to-pdf', 'pdf-to-word'],
@@ -447,7 +544,7 @@ export const RELATED: Record<string, string[]> = {
   'webp-to-png': ['png-to-jpg', 'image-converter', 'image-compressor', 'jpg-to-webp'],
   'jpg-to-webp': ['image-compressor', 'webp-to-png', 'image-converter', 'heic-to-jpg'],
   'png-to-jpg': ['resize-image-to-50kb', 'image-compressor', 'webp-to-png', 'heic-to-jpg'],
-  'merge-pdf': ['compress-pdf-to-200kb', 'images-to-pdf', 'pdf-to-jpg', 'word-to-pdf'],
+  'merge-pdf': ['split-pdf', 'rotate-pdf', 'edit-pdf', 'compress-pdf-to-200kb'],
   'images-to-pdf': ['merge-pdf', 'compress-pdf-to-100kb', 'pdf-to-jpg', 'image-compressor'],
   'pdf-to-jpg': ['images-to-pdf', 'pdf-to-word', 'merge-pdf', 'image-compressor'],
   'word-to-pdf': ['pdf-to-word', 'compress-pdf-to-200kb', 'merge-pdf', 'images-to-pdf'],

@@ -1,0 +1,28 @@
+---
+import Dropzone from '../Dropzone.astro';
+import Feedback from '../Feedback.astro';
+import Icon from '../Icon.astro';
+---
+
+<div class="space-y-4" data-tool="rotate-pdf">
+  <Dropzone accept="application/pdf,.pdf" label="Drop a PDF to rotate" formats={['PDF']} hint="One PDF without a password." />
+  <ul class="queue" data-selected data-follow aria-label="Selected file" hidden></ul>
+  <div class="space-y-3" data-panel hidden>
+    <div class="card flex flex-wrap items-center gap-2 p-3!" role="group" aria-label="Rotate all pages">
+      <span class="mr-1 text-[13px] font-medium">All pages:</span>
+      <button type="button" class="btn-ghost" data-turn-all="-90"><Icon name="rotateLeft" size={14} />Left 90°</button>
+      <button type="button" class="btn-ghost" data-turn-all="90"><Icon name="rotateRight" size={14} />Right 90°</button>
+      <button type="button" class="btn-ghost" data-turn-all="180"><Icon name="rotateHalf" size={14} />180°</button>
+      <button type="button" class="btn-ghost ml-auto" data-reset>Reset</button>
+    </div>
+    <p class="file-detail" data-summary aria-live="polite"></p>
+    <div class="max-h-[70vh] overflow-y-auto">
+      <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3" data-grid aria-label="Pages"></ul>
+    </div>
+  </div>
+  <div class="flex flex-wrap items-center gap-2">
+    <button type="button" class="btn-primary" data-convert disabled>Download rotated PDF</button>
+    <button type="button" class="btn-ghost h-10!" data-clear hidden>Clear</button>
+  </div>
+  <Feedback />
+</div>

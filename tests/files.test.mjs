@@ -77,7 +77,7 @@ test('ffmpeg arguments', () => {
 test('every tool page has unique SEO text', () => {
   assert.deepEqual(
     TOOLS.map((t) => t.slug).sort(),
-    ['compress-pdf-to-100kb', 'compress-pdf-to-200kb', 'heic-to-jpg', 'image-compressor', 'image-converter', 'images-to-pdf', 'jpg-to-webp', 'merge-pdf', 'mp4-to-mp3', 'passport-photo-resizer', 'pdf-to-jpg', 'pdf-to-word', 'png-to-jpg', 'resize-image-to-50kb', 'usd-to-ngn-remote-salary-calculator', 'video-converter', 'webp-to-png', 'word-to-pdf'],
+    ['compress-pdf-to-100kb', 'compress-pdf-to-200kb', 'edit-pdf', 'heic-to-jpg', 'image-compressor', 'image-converter', 'images-to-pdf', 'jpg-to-webp', 'merge-pdf', 'mp4-to-mp3', 'passport-photo-resizer', 'pdf-to-jpg', 'pdf-to-word', 'png-to-jpg', 'protect-pdf', 'resize-image-to-50kb', 'rotate-pdf', 'split-pdf', 'usd-to-ngn-remote-salary-calculator', 'video-converter', 'webp-to-png', 'word-to-pdf'],
   );
   for (const key of ['slug', 'title', 'description', 'name']) {
     assert.equal(new Set(TOOLS.map((t) => t[key])).size, TOOLS.length, `${key} must be unique`);
@@ -99,6 +99,7 @@ test('headings match the page names exactly', () => {
     'video-converter': 'Video Converter', 'compress-pdf-to-100kb': 'Compress PDF to 100KB',
     'compress-pdf-to-200kb': 'Compress PDF to 200KB', 'resize-image-to-50kb': 'Resize Image to 50KB',
     'passport-photo-resizer': 'Passport Photo Resizer', 'heic-to-jpg': 'HEIC to JPG',
+    'edit-pdf': 'Edit PDF', 'split-pdf': 'Split PDF', 'rotate-pdf': 'Rotate PDF', 'protect-pdf': 'Protect PDF',
     'usd-to-ngn-remote-salary-calculator': 'USD to NGN Remote Worker Salary & Tax Calculator',
   });
 });
@@ -129,4 +130,14 @@ test('compressor output and size wording', () => {
   assert.equal(sizeChange(1000, 400), '60% smaller');
   assert.equal(sizeChange(1000, 1200), '20% larger, so keep your original');
   assert.equal(sizeChange(1000, 1000), 'same size');
+});
+
+test('the PDF tool pages have the exact long headings', () => {
+  const headings = Object.fromEntries(TOOLS.filter((t) => t.heading).map((t) => [t.slug, t.heading]));
+  assert.deepEqual(headings, {
+    'edit-pdf': 'Edit PDF Online Free — Add Text, Signatures & Highlights',
+    'split-pdf': 'Split PDF Online Free — Extract Pages Instantly',
+    'rotate-pdf': 'Rotate PDF Pages Online Free',
+    'protect-pdf': 'Password Protect PDF Online Free — Encrypt Locally',
+  });
 });

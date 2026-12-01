@@ -111,6 +111,18 @@
 
   .action-pill { @apply inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 text-[13px] font-medium text-ink transition-colors hover:border-accent hover:text-accent-text; }
 
+  /* ---------- PDF editor and rotation ---------- */
+  .tool-button { @apply inline-flex h-9 items-center gap-1.5 rounded-md border border-line bg-surface px-3 text-[13px] font-medium text-muted transition-colors hover:border-line-strong hover:text-ink; }
+  .tool-button[aria-pressed='true'] { @apply border-accent bg-accent text-white; }
+  .editor-overlay { touch-action: auto; }
+  .editor-overlay[data-mode='text'] { cursor: text; }
+  .editor-overlay[data-mode='draw'], .editor-overlay[data-mode='highlight'], .editor-overlay[data-mode='redact'] { cursor: crosshair; touch-action: none; }
+  /* The PDF page is always white, so the text box is not themed. */
+  .text-entry { position: absolute; z-index: 1; min-width: 12ch; width: 18ch; padding: 0; border: 0; border-radius: 2px; background: rgb(255 255 255 / 0.9); line-height: 1.15; outline: 1px dashed var(--accent); }
+  .rotate-box { @apply flex size-40 max-w-full items-center justify-center overflow-hidden rounded bg-subtle; }
+  .rotate-sheet { @apply flex size-full items-center justify-center transition-transform duration-150; }
+  .rotate-sheet canvas { @apply max-h-[150px] max-w-full border border-line bg-white shadow-xs; }
+
   /* ---------- File queue ---------- */
   .queue { @apply divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface; }
   .queue:not(:has(li)) { display: none; }

@@ -1,0 +1,79 @@
+---
+import Dropzone from '../Dropzone.astro';
+import Feedback from '../Feedback.astro';
+import Icon from '../Icon.astro';
+
+const tools = [
+  { id: 'move', label: 'Scroll', icon: 'hand' },
+  { id: 'text', label: 'Add text', icon: 'type' },
+  { id: 'draw', label: 'Draw / Sign', icon: 'pen' },
+  { id: 'highlight', label: 'Highlight', icon: 'highlighter' },
+  { id: 'redact', label: 'Redact', icon: 'redact' },
+] as const;
+---
+
+<div class="space-y-4" data-tool="edit-pdf">
+  <Dropzone accept="application/pdf,.pdf" label="Drop a PDF to edit" formats={['PDF']} hint="One PDF. Large files depend on device memory." />
+  <ul class="queue" data-selected data-follow aria-label="Selected file" hidden></ul>
+
+  <div class="space-y-3" data-editor hidden>
+    <div class="card space-y-3 p-3!" role="toolbar" aria-label="Editing tools">
+      <div class="flex flex-wrap gap-1.5" role="group" aria-label="Tool">
+        {tools.map((tool) => (
+          <button type="button" class="tool-button" data-tool-button={tool.id} aria-pressed={tool.id === 'move' ? 'true' : 'false'}>
+            <Icon name={tool.icon} size={15} />{tool.label}
+          </button>
+        ))}
+      </div>
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-3 text-[13px]">
+        <label class="flex items-center gap-2">Text and pen color <input type="color" value="#111827" class="h-8 w-10 cursor-pointer rounded border border-line bg-surface p-0.5" data-color /></label>
+        <label class="flex items-center gap-2">
+          Text size
+          <select class="select h-8! px-2!" data-font-size>
+            {[10, 12, 14, 18, 24, 32, 48].map((size) => <option value={size} selected={size === 14}>{size}</option>)}
+          </select>
+        </label>
+        <label class="flex items-center gap-2">Pen thickness <input type="range" min="1" max="12" value="2" class="w-24" data-thickness /></label>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3">
+        <div class="flex items-center gap-1.5">
+          <button type="button" class="btn-icon" data-prev aria-label="Previous page" title="Previous page"><Icon name="arrowLeft" size={15} /></button>
+          <span class="min-w-24 text-center font-mono text-xs" data-page-label aria-live="polite"></span>
+          <button type="button" class="btn-icon" data-next aria-label="Next page" title="Next page"><Icon name="arrowRight" size={15} /></button>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" class="btn-icon" data-zoom-out aria-label="Zoom out" title="Zoom out"><Icon name="minus" size={15} /></button>
+          <span class="min-w-11 text-center font-mono text-xs" data-zoom-label></span>
+          <button type="button" class="btn-icon" data-zoom-in aria-label="Zoom in" title="Zoom in"><Icon name="plus" size={15} /></button>
+          <button type="button" class="btn-ghost" data-zoom-fit>Fit width</button>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" class="btn-ghost" data-undo><Icon name="undo" size={14} />Undo</button>
+          <button type="button" class="btn-ghost" data-clear-page>Clear page</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="notice" data-redaction-note hidden>
+      <strong>Redaction is on.</strong> When you download, every page becomes a flat image so that covered text is really removed. Text in the whole file can no longer be selected or searched, and links and form fields stop working. Cover the whole of each item, and check every page of the new file.
+    </p>
+
+    <div class="max-h-[75vh] overflow-auto rounded-xl border border-line bg-subtle p-3" data-viewport tabindex="0" aria-label="PDF page">
+      <div class="relative mx-auto bg-white" data-stage>
+        <canvas class="block size-full" data-base></canvas>
+        <canvas class="editor-overlay absolute inset-0 size-full" data-overlay data-mode="move"></canvas>
+      </div>
+    </div>
+    <p class="file-detail" data-mark-count></p>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-2">
+    <button type="button" class="btn-primary" data-convert disabled>Download PDF</button>
+    <button type="button" class="btn-ghost h-10!" data-clear hidden>Close file</button>
+    <span data-result></span>
+  </div>
+  <Feedback />
+  <p class="text-xs leading-relaxed text-muted">
+    A drawn signature is an image of your handwriting. It is not a certificate-based digital signature. Editing a digitally signed PDF will break its signature.
+  </p>
+</div>
