@@ -136,12 +136,12 @@ await shot('editorial');
 await page.goto(BASE);
 await page.click('#theme-toggle');
 await page.waitForTimeout(250);
-check((await page.evaluate(() => getComputedStyle(document.body).backgroundColor)) === 'rgb(9, 9, 11)', 'dark canvas is #09090B');
+check((await page.evaluate(() => getComputedStyle(document.body).backgroundColor)) === 'rgb(8, 11, 29)', 'dark canvas is #080B1D');
 await shot('home-dark');
 await page.goto(`${BASE}/video-converter`);
 await shot('tool-dark');
 await page.click('#theme-toggle');
-check((await page.evaluate(() => getComputedStyle(document.body).backgroundColor)) === 'rgb(250, 250, 250)', 'light canvas is #FAFAFA');
+check((await page.evaluate(() => getComputedStyle(document.body).backgroundColor)) === 'rgb(246, 247, 252)', 'light canvas is #F6F7FC');
 
 // Phone.
 await page.setViewportSize({ width: 360, height: 760 });

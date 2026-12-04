@@ -139,6 +139,13 @@ index.
 - **Protect** uses qpdf 12.2.0 through `@neslinesli93/qpdf-wasm`, with AES-256.
   The result is reopened with and without the password before it is offered.
 
+## Design, info pages and the share picture
+
+- Colors live in `src/styles/global.css` as tokens (navy, electric purple, blue and cyan, with a dark theme). Change them there and every page follows.
+- `/about`, `/contact`, `/terms` and `/disclaimer` use `src/components/InfoPage.astro`. The Contact page points to GitHub issues because no public email address is set. Add one in `src/pages/contact.astro` if you want. Have the Terms and Disclaimer read by a lawyer before you rely on them.
+- The picture shown when a link is shared is `public/og.png`. Edit `scripts/og-source.html`, then run `node scripts/make-og-image.mjs` to draw it again.
+- There is no social media video downloader. The platforms offer no permitted way to do it, and it would need a server that receives every link, which contradicts the "files never leave your browser" promise.
+
 ## Salary calculator
 
 `/usd-to-ngn-remote-salary-calculator` converts USD, GBP or EUR pay to naira.

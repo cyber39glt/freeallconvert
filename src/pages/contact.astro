@@ -1,0 +1,43 @@
+---
+import InfoPage from '../components/InfoPage.astro';
+import Icon from '../components/Icon.astro';
+import { REPO_URL, SITE_NAME, SUPPORT_LINKS } from '../config';
+---
+
+<InfoPage
+  heading="Contact"
+  lead="Report a problem, ask for a tool or say hello."
+  description={`How to contact the ${SITE_NAME} team: report a bug, request a new tool or send feedback.`}
+  path="/contact"
+>
+  <section>
+    <h2>Report a bug or request a tool</h2>
+    <p>The best way to reach us is to open an issue on GitHub. It is public, so please do not post private files, passwords or personal details.</p>
+    <p class="mt-4">
+      <a class="btn-primary" href={`${REPO_URL}/issues/new`} target="_blank" rel="noopener noreferrer">
+        <Icon name="code" size={16} />Open a GitHub issue
+      </a>
+    </p>
+  </section>
+  <section>
+    <h2>What to include</h2>
+    <ul>
+      <li>The tool you used and what you expected to happen.</li>
+      <li>Your browser and device, for example Chrome on Android.</li>
+      <li>The file type and roughly how large it was. Do not attach the file itself if it is private.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Privacy requests</h2>
+    <p>Your files are processed on your device and we do not receive them, so there is nothing of yours for us to delete. For questions about cookies or advertising, read the <a class="text-link" href="/privacy">Privacy Policy</a>.</p>
+  </section>
+  <section>
+    <h2>Support the project</h2>
+    <p>
+      {SITE_NAME} is free to use. If it saved you time, you can say thanks through
+      {SUPPORT_LINKS.map((support, index) => (
+        <Fragment>{index > 0 ? ' or ' : ' '}<a class="text-link" href={support.url} target="_blank" rel="noopener noreferrer">{support.label}</a></Fragment>
+      ))}.
+    </p>
+  </section>
+</InfoPage>

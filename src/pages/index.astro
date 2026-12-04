@@ -4,63 +4,129 @@ import AdSlot from '../components/AdSlot.astro';
 import Icon from '../components/Icon.astro';
 import LocalBadge from '../components/LocalBadge.astro';
 import SmartDrop from '../components/SmartDrop.astro';
-import { SITE_NAME } from '../config';
+import { REPO_URL, SITE_NAME } from '../config';
 import { CATEGORIES, TOOLS } from '../data/tools';
 import { CATEGORY_UI, TOOL_UI } from '../data/ui';
+import type { IconName } from '../data/icons';
 
+const popular = ['compress-pdf-to-200kb', 'edit-pdf', 'merge-pdf', 'heic-to-jpg', 'word-to-pdf', 'video-converter'].map(
+  (slug) => TOOLS.find((tool) => tool.slug === slug)!,
+);
+const features: { icon: IconName; tone: string; title: string; text: string }[] = [
+  { icon: 'gift', tone: 'images', title: 'Free online tools', text: 'Every tool is free to use. There are no trial limits and no paid tier.' },
+  { icon: 'userX', tone: 'pdf', title: 'No registration', text: 'Open a tool and use it. There is no account, and no email address is asked for.' },
+  { icon: 'zap', tone: 'media', title: 'Fast processing', text: 'Files are converted on your own device, so there is no upload or download queue to wait in.' },
+  { icon: 'lock', tone: 'finance', title: 'Private by design', text: 'Your files never leave your browser, so nobody else gets a copy of them.' },
+  { icon: 'layers', tone: 'docs', title: 'Many formats', text: 'Images, PDF, Word, video and audio, including HEIC photos from an iPhone.' },
+  { icon: 'phone', tone: 'images', title: 'Works on your phone', text: 'The tools fit small screens. Very large files may need a computer with more memory.' },
+];
+const steps = [
+  { title: 'Choose a tool or drop a file', text: 'Pick a tool from the list, or drop any file on this page and we will suggest what you can do with it.' },
+  { title: 'Pick the format or size', text: 'Choose the output you want, such as JPG, a PDF under 200KB or MP3.' },
+  { title: 'Download the result', text: 'Save the converted file straight from your browser.' },
+];
 const title = `${SITE_NAME}: Free Private File Converter in Your Browser`;
 const description = 'Convert images, PDFs, Word files, video and audio for free in your browser. No uploads, no signup, and your files stay on your device.';
-const schema = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: new URL('/', Astro.site).href, description };
+const home = new URL('/', Astro.site).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', name: SITE_NAME, url: home, description },
+    { '@type': 'Organization', name: SITE_NAME, url: home, logo: new URL('/favicon.svg', Astro.site).href, sameAs: [REPO_URL] },
+    {
+      '@type': 'ItemList',
+      name: 'Popular tools',
+      itemListElement: popular.map((tool, index) => ({ '@type': 'ListItem', position: index + 1, name: tool.name, url: new URL(`/${tool.slug}`, Astro.site).href })),
+    },
+  ],
+};
 ---
 
 <Base title={title} description={description} path="/" schema={schema}>
-  <section class="container-app pt-14 pb-10 text-center sm:pt-20">
-    <LocalBadge class="mb-6" />
-    <h1 class="mx-auto max-w-3xl text-4xl leading-[1.1] font-bold tracking-[-0.03em] text-balance sm:text-5xl">
-      Convert files locally. Zero uploads, no signup.
-    </h1>
-    <p class="mx-auto mt-5 max-w-xl text-base leading-relaxed text-pretty text-muted sm:text-lg">
-      Image, PDF, Word, video and audio tools that run on your own device. Free, with no account and no waiting in an upload queue.
-    </p>
+  <section class="relative isolate overflow-hidden">
+    <div class="hero-glow absolute inset-0 -z-10" aria-hidden="true"></div>
+    <div class="hero-grid absolute inset-0 -z-10" aria-hidden="true"></div>
+    <div class="container-app pt-14 pb-10 text-center sm:pt-20">
+      <p class="mx-auto mb-4 flex w-fit items-center gap-2 rounded-full border border-line bg-surface/80 px-3 py-1 text-xs font-medium text-muted backdrop-blur">
+        <span class="size-1.5 rounded-full bg-cyan" aria-hidden="true"></span>
+        Your all-in-one file toolkit
+      </p>
+      <LocalBadge class="mx-auto mb-6 w-fit max-w-full" />
+      <h1 class="mx-auto max-w-3xl text-4xl leading-[1.08] font-extrabold tracking-[-0.035em] text-balance sm:text-6xl">
+        Convert files locally. <span class="gradient-text">Zero uploads, no signup.</span>
+      </h1>
+      <p class="mx-auto mt-5 max-w-xl text-base leading-relaxed text-pretty text-muted sm:text-lg">
+        Image, PDF, Word, video and audio tools that run on your own device. Free, with no account and no waiting in an upload queue.
+      </p>
 
-    <SmartDrop />
+      <SmartDrop />
 
-    <div class="mx-auto mt-6 max-w-xl">
-      <label class="flex h-13 items-center gap-3 rounded-xl border border-line-strong bg-surface px-4 transition-colors focus-within:border-accent focus-within:ring-3 focus-within:ring-accent/15">
-        <Icon name="search" size={18} class="shrink-0 text-muted" />
-        <span class="sr-only">Search tools</span>
-        <input
-          type="search"
-          id="tool-search"
-          placeholder="Search tools, such as pdf or mp3"
-          autocomplete="off"
-          aria-keyshortcuts="Control+K Meta+K"
-          class="h-full min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted"
-        />
-        <kbd id="search-key" class="format-pill hidden normal-case sm:inline-flex" aria-hidden="true">Ctrl K</kbd>
-      </label>
-      <p class="mt-2 hidden text-xs text-muted sm:block">Press Enter to open the first result.</p>
+      <ul class="mx-auto mt-8 flex max-w-xl flex-wrap justify-center gap-x-6 gap-y-2 text-[13px] text-muted" aria-label="Highlights">
+        <li class="flex items-center gap-1.5"><Icon name="check" size={15} class="text-cyan" />{TOOLS.length} free tools</li>
+        <li class="flex items-center gap-1.5"><Icon name="check" size={15} class="text-cyan" />No account needed</li>
+        <li class="flex items-center gap-1.5"><Icon name="check" size={15} class="text-cyan" />Files stay on your device</li>
+      </ul>
+
+      <div class="mx-auto mt-8 max-w-xl">
+        <label class="flex h-13 items-center gap-3 rounded-xl border border-line-strong bg-surface px-4 shadow-sm transition-colors focus-within:border-accent focus-within:ring-3 focus-within:ring-accent/20">
+          <Icon name="search" size={18} class="shrink-0 text-muted" />
+          <span class="sr-only">Search tools</span>
+          <input
+            type="search"
+            id="tool-search"
+            placeholder="Search tools, such as pdf or mp3"
+            autocomplete="off"
+            aria-keyshortcuts="Control+K Meta+K"
+            class="h-full min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted"
+          />
+          <kbd id="search-key" class="format-pill hidden normal-case sm:inline-flex" aria-hidden="true">Ctrl K</kbd>
+        </label>
+        <p class="mt-2 hidden text-xs text-muted sm:block">Press Enter to open the first result.</p>
+      </div>
+
+      <div class="mt-6 flex flex-wrap justify-center gap-2" role="group" aria-label="Filter tools by category">
+        {[{ key: 'all', pill: 'All Tools' }, ...CATEGORIES.map((category) => CATEGORY_UI[category])].map((filter) => (
+          <button type="button" data-filter={filter.key} aria-pressed={filter.key === 'all' ? 'true' : 'false'} class="h-8 rounded-full border border-line bg-surface px-3.5 text-[13px] font-medium text-muted transition-colors hover:border-accent hover:text-ink aria-pressed:border-transparent aria-pressed:bg-ink aria-pressed:text-canvas">
+            {filter.pill}
+          </button>
+        ))}
+      </div>
+      <p id="search-count" class="sr-only" role="status" aria-live="polite"></p>
     </div>
-
-    <div class="mt-6 flex flex-wrap justify-center gap-2" role="group" aria-label="Filter tools by category">
-      {[{ key: 'all', pill: 'All Tools' }, ...CATEGORIES.map((category) => CATEGORY_UI[category])].map((filter) => (
-        <button type="button" data-filter={filter.key} aria-pressed={filter.key === 'all' ? 'true' : 'false'} class="h-8 rounded-full border border-line bg-surface px-3.5 text-[13px] font-medium text-muted transition-colors hover:border-line-strong hover:text-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-canvas">
-          {filter.pill}
-        </button>
-      ))}
-    </div>
-    <p id="search-count" class="sr-only" role="status" aria-live="polite"></p>
   </section>
 
-  <div id="tools" class="container-app">
+  <section class="container-app py-14" aria-labelledby="popular" data-extra>
+    <p class="eyebrow">Most used</p>
+    <h2 id="popular" class="section-title mt-2">Popular tools</h2>
+    <p class="section-lead">The tools people open most. Each one works on your device, with nothing to install.</p>
+    <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {popular.map((tool) => {
+        const ui = TOOL_UI[tool.slug]!;
+        return (
+          <li class="min-w-0">
+            <a href={`/${tool.slug}`} class="tool-card group">
+              <span class="tile size-12" data-tone={CATEGORY_UI[tool.category].key}><Icon name={ui.icon} size={24} /></span>
+              <h3 class="mt-4 text-base font-semibold tracking-tight">{tool.name}</h3>
+              <p class="mt-1 flex-1 text-sm text-muted">{ui.tagline}</p>
+              <span class="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-accent-text">
+                Open tool <Icon name="arrowRight" size={14} class="transition-transform group-hover:translate-x-0.5" />
+              </span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+
+  <div id="tools" class="container-app scroll-mt-20">
     <div id="no-results" class="card mb-16 py-12 text-center text-sm text-muted" hidden>
       No tools match your search. Try a file type such as “jpg”, or choose All Tools.
     </div>
 
     {CATEGORIES.map((category) => (
-      <section class="border-t border-line py-16" data-category={CATEGORY_UI[category].key}>
+      <section class="border-t border-line py-14" data-category={CATEGORY_UI[category].key}>
         <div class="mb-7 flex flex-wrap items-baseline justify-between gap-2">
-          <h2 class="text-xl font-semibold tracking-tight">{category}</h2>
+          <h2 class="text-xl font-bold tracking-tight sm:text-2xl">{category}</h2>
           <p class="text-sm text-muted">{CATEGORY_UI[category].blurb}</p>
         </div>
         <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -68,9 +134,9 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
             const ui = TOOL_UI[tool.slug]!;
             return (
               <li class="min-w-0" data-search={`${tool.name} ${tool.summary} ${tool.keywords} ${category}`.toLowerCase()}>
-                <a href={`/${tool.slug}`} class="group flex h-full flex-col rounded-xl border border-line bg-surface p-5 transition-colors hover:border-accent">
+                <a href={`/${tool.slug}`} class="tool-card group">
                   <span class="flex items-start justify-between gap-3">
-                    <span class="flex size-10 items-center justify-center rounded-lg border border-line bg-canvas text-ink transition-colors group-hover:text-accent-text">
+                    <span class="tile size-10" data-tone={CATEGORY_UI[category].key}>
                       <Icon name={ui.icon} size={20} />
                     </span>
                     <span class="format-pill gap-1">
@@ -86,7 +152,42 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
         </ul>
       </section>
     ))}
+  </div>
 
+  <section class="border-y border-line bg-surface py-16" aria-labelledby="why" data-extra>
+    <div class="container-app">
+      <p class="eyebrow">Why {SITE_NAME}</p>
+      <h2 id="why" class="section-title mt-2">Built to be simple, fast and private</h2>
+      <ul class="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {features.map((feature) => (
+          <li class="rounded-2xl border border-line bg-canvas p-5">
+            <span class="tile size-10" data-tone={feature.tone}><Icon name={feature.icon} size={20} /></span>
+            <h3 class="mt-4 text-[15px] font-semibold tracking-tight">{feature.title}</h3>
+            <p class="mt-1 text-sm leading-relaxed text-muted">{feature.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="container-app py-16" aria-labelledby="how" data-extra>
+    <p class="eyebrow">How it works</p>
+    <h2 id="how" class="section-title mt-2">Three steps, no account</h2>
+    <ol class="mt-9 grid gap-4 md:grid-cols-3">
+      {steps.map((step, index) => (
+        <li class="relative rounded-2xl border border-line bg-surface p-6">
+          <span class="flex size-9 items-center justify-center rounded-full font-mono text-sm font-semibold text-white" style="background-image:linear-gradient(135deg,var(--brand-a),var(--brand-b))">{index + 1}</span>
+          <h3 class="mt-4 text-base font-semibold tracking-tight">{step.title}</h3>
+          <p class="mt-1 text-sm leading-relaxed text-muted">{step.text}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="mt-8 text-center">
+      <a href="#tools" class="btn-primary">Browse all {TOOLS.length} tools <Icon name="arrowRight" size={16} /></a>
+    </p>
+  </section>
+
+  <div class="container-app">
     <!-- Second ad position. The homepage has no side column, so it sits below the tools. -->
     <div class="border-t border-line py-10">
       <AdSlot position="sidebar" class="mx-auto min-h-[250px] max-w-[336px]" />
@@ -115,6 +216,9 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
       section.hidden = !inCategory || visible === 0;
       if (!section.hidden) total += visible;
     });
+    // The showcase sections step aside while the visitor is searching or filtering.
+    const narrowing = words.length > 0 || active !== 'all';
+    document.querySelectorAll<HTMLElement>('[data-extra]').forEach((section) => (section.hidden = narrowing));
     document.getElementById('no-results')!.hidden = total > 0;
     document.getElementById('search-count')!.textContent = words.length || active !== 'all' ? `${total} tools found` : '';
   }

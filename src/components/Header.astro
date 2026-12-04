@@ -11,11 +11,11 @@ const groups = NAV_GROUPS.map((group) => ({
 const item = 'flex items-center gap-3 rounded-md px-2.5 py-2 text-[13px] font-medium hover:bg-subtle';
 ---
 
-<header class="sticky top-0 z-40 border-b border-line bg-canvas/80 backdrop-blur-md">
+<header class="site-header sticky top-0 z-40 border-b border-line bg-canvas/80 backdrop-blur-md">
   <div class="container-app flex h-16 items-center gap-3">
     <a href="/" class="flex shrink-0 items-center gap-2.5 text-[15px] font-semibold tracking-tight">
-      <img src="/favicon.svg" alt="" width="26" height="26" />
-      {SITE_NAME}
+      <img src="/favicon.svg" alt="" width="28" height="28" />
+      <span>Free<span class="gradient-text">All</span>Convert</span>
     </a>
 
     <nav aria-label="Tool categories" class="ml-6 hidden items-center gap-1 lg:flex">
@@ -38,6 +38,7 @@ const item = 'flex items-center gap-3 rounded-md px-2.5 py-2 text-[13px] font-me
           </div>
         </div>
       ))}
+      <a href="/about" class="flex h-9 items-center rounded-md px-3 text-[13px] font-medium text-muted hover:bg-subtle hover:text-ink">About</a>
     </nav>
 
     <div class="ml-auto flex items-center gap-2">
@@ -56,6 +57,10 @@ const item = 'flex items-center gap-3 rounded-md px-2.5 py-2 text-[13px] font-me
   </div>
 
   <nav id="menu-mobile" aria-label="All tools" class="absolute inset-x-0 top-16 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-line bg-surface px-4 py-3 lg:hidden" data-menu hidden>
+    <div class="py-1.5">
+      <a href="/" class={item}>Home</a>
+      <a href="/about" class={item}>About</a>
+    </div>
     {groups.map((group) => (
       <div class="py-1.5">
         <a href={`/#${group.hash}`} class="eyebrow block px-2.5 py-1">{group.label}</a>

@@ -1,0 +1,56 @@
+---
+import InfoPage from '../components/InfoPage.astro';
+import { SITE_NAME } from '../config';
+
+const UPDATED = { iso: '2026-12-04', text: '4 December 2026' };
+---
+
+<InfoPage
+  heading="Terms of Service"
+  lead={`The rules for using ${SITE_NAME}. By using the site you agree to them.`}
+  description={`Terms of Service for ${SITE_NAME}: acceptable use, your files, no warranty and limits of liability.`}
+  path="/terms"
+  updated={UPDATED}
+>
+  <section>
+    <h2>Using the site</h2>
+    <p>{SITE_NAME} gives you free tools to convert and edit files in your browser. You may use them for personal or business purposes, provided you follow these terms and the law that applies to you.</p>
+  </section>
+  <section>
+    <h2>Your files and your rights</h2>
+    <ul>
+      <li>Only use files you own or have permission to use and change.</li>
+      <li>You are responsible for what you create with the tools, including documents you sign or edit.</li>
+      <li>Do not use the tools to forge documents, deceive others or break the law.</li>
+      <li>Files are processed on your device. We do not receive them, so we cannot recover a file you lose or a password you forget.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Acceptable use</h2>
+    <ul>
+      <li>Do not attack, overload or try to break the site, or interfere with other visitors.</li>
+      <li>Do not copy the site and present it as your own. The code is open source under the MIT License, and that license governs reuse of the code.</li>
+      <li>Do not use automated tools to send large numbers of requests to the site.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>No warranty</h2>
+    <p>The tools are provided "as is" and "as available", without any promise that they will be error free, always available, or suitable for a particular purpose. Converted files can differ from the original, for example in layout, fonts or quality. Check every result before you rely on it, and keep your original files.</p>
+  </section>
+  <section>
+    <h2>Limit of liability</h2>
+    <p>To the extent the law allows, {SITE_NAME} and its author are not liable for any loss or damage arising from your use of the site, including lost files, lost data or decisions you make based on a calculator's result. Nothing in these terms limits any right you have that cannot be limited by law.</p>
+  </section>
+  <section>
+    <h2>Advertising and links</h2>
+    <p>The site may show advertising and may link to other websites and services. We do not control those sites and are not responsible for them. Some links are referral links, as described in the <a class="text-link" href="/disclaimer">Disclaimer</a>.</p>
+  </section>
+  <section>
+    <h2>Changes</h2>
+    <p>We may change these terms. The date at the top shows when they were last updated, and continued use after a change means you accept the new terms.</p>
+  </section>
+  <section>
+    <h2>Contact</h2>
+    <p>Questions about these terms can be sent through the <a class="text-link" href="/contact">Contact page</a>.</p>
+  </section>
+</InfoPage>

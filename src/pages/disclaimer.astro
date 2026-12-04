@@ -1,0 +1,43 @@
+---
+import InfoPage from '../components/InfoPage.astro';
+import { SITE_NAME } from '../config';
+
+const UPDATED = { iso: '2026-12-04', text: '4 December 2026' };
+---
+
+<InfoPage
+  heading="Disclaimer"
+  lead="What the tools can and cannot promise, and how referral links work."
+  description={`Disclaimer for ${SITE_NAME}: calculator estimates are not tax advice, referral links may pay a commission, and results should be checked.`}
+  path="/disclaimer"
+  updated={UPDATED}
+>
+  <section>
+    <h2>General information only</h2>
+    <p>The tools and text on {SITE_NAME} are for general use. We try to keep them accurate and working, but we cannot guarantee that every result is correct or that every file will convert.</p>
+  </section>
+  <section>
+    <h2>Calculators are estimates, not advice</h2>
+    <p>The USD to NGN salary and tax calculator uses an exchange rate that you enter yourself and tax rules we have summarised from the Nigeria Tax Act, 2025. It is an estimate. It is not tax, legal or financial advice. Your real tax can differ, so confirm your position with a qualified professional or the tax authority before you rely on it.</p>
+  </section>
+  <section>
+    <h2>Documents and signatures</h2>
+    <p>The PDF editor can add text, drawings and signatures to a file. We make no statement about whether any particular signature, redaction or protected file is valid, secure or accepted by any organisation. Redaction removes content by turning pages into images, and you should open the result and check it before sharing. Password protection cannot be undone if you forget the password.</p>
+  </section>
+  <section>
+    <h2>Referral links and advertising</h2>
+    <p>Some links on the site, such as those under the salary calculator, are referral links. If you sign up through one, the site owner may receive a reward or commission at no extra cost to you. We describe these services as best we can, but their fees, rates, features and availability are set by them and can change, so check the provider's own site. Advertising may also appear on the site, and we do not endorse advertisers.</p>
+  </section>
+  <section>
+    <h2>Trademarks and file formats</h2>
+    <p>Names such as PDF, Word, HEIC, MP4 and MP3 are used only to describe file formats. All trademarks belong to their owners, and {SITE_NAME} is not affiliated with or endorsed by them.</p>
+  </section>
+  <section>
+    <h2>Copyright</h2>
+    <p>Only convert or edit files you have the right to use. We do not host users' files and we are not responsible for how the tools are used.</p>
+  </section>
+  <section>
+    <h2>External links</h2>
+    <p>Links to other websites are provided for convenience. We are not responsible for their content or practices.</p>
+  </section>
+</InfoPage>

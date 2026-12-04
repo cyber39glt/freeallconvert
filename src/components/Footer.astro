@@ -1,33 +1,72 @@
 ---
+import Icon from './Icon.astro';
 import { AUTHOR_HANDLE, REPO_URL, SITE_NAME, SUPPORT_LINKS, THIRD_PARTY } from '../config';
+import { TOOLS } from '../data/tools';
 
 const libraries = THIRD_PARTY.filter((library) => library.main);
 const link = 'underline decoration-line-strong underline-offset-4 hover:text-ink hover:decoration-current';
+const plain = 'hover:text-ink hover:underline underline-offset-4';
+const popular = ['compress-pdf-to-200kb', 'edit-pdf', 'merge-pdf', 'heic-to-jpg', 'word-to-pdf', 'video-converter']
+  .map((slug) => TOOLS.find((tool) => tool.slug === slug)!);
+const company = [
+  ['About Us', '/about'],
+  ['Contact', '/contact'],
+  ['Privacy Policy', '/privacy'],
+  ['Terms of Service', '/terms'],
+  ['Disclaimer', '/disclaimer'],
+];
 ---
 
 <footer class="border-t border-line bg-surface text-[13px] text-muted">
-  <div class="container-app flex flex-col gap-6 py-10">
-    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-      <p>{SITE_NAME}: free file tools that run on your device. No signup.</p>
+  <div class="container-app py-12">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <div>
+        <a href="/" class="flex items-center gap-2.5 text-[15px] font-semibold tracking-tight text-ink">
+          <img src="/favicon.svg" alt="" width="28" height="28" />
+          <span>Free<span class="gradient-text">All</span>Convert</span>
+        </a>
+        <p class="mt-3 max-w-xs leading-relaxed">{SITE_NAME}: free file tools that run on your device. No signup.</p>
+        <p data-support class="mt-4">
+          Support {SITE_NAME} 💖:{' '}
+          {SUPPORT_LINKS.map((support, index) => (
+            <Fragment>
+              {index > 0 && <span aria-hidden="true"> · </span>}
+              <a class={link} href={support.url} target="_blank" rel="noopener noreferrer">{support.label}</a>
+            </Fragment>
+          ))}
+        </p>
+      </div>
 
-      <p data-support>
-        Support {SITE_NAME} 💖:{' '}
-        {SUPPORT_LINKS.map((support, index) => (
-          <Fragment>
-            {index > 0 && <span aria-hidden="true"> · </span>}
-            <a class={link} href={support.url} target="_blank" rel="noopener noreferrer">{support.label}</a>
-          </Fragment>
-        ))}
-      </p>
-    </div>
-
-    <div class="flex flex-col justify-between gap-4 border-t border-line pt-6 text-xs sm:flex-row">
-      <nav aria-label="Footer" class="flex shrink-0 flex-wrap gap-x-5 gap-y-2">
-        <a class={link} href="/privacy">Privacy Policy</a>
-        <a class={link} href={REPO_URL} target="_blank" rel="noopener noreferrer">Built by {AUTHOR_HANDLE}</a>
+      <nav aria-label="Popular tools">
+        <h2 class="eyebrow text-ink">Popular tools</h2>
+        <ul class="mt-3 space-y-2">
+          {popular.map((tool) => <li><a class={plain} href={`/${tool.slug}`}>{tool.name}</a></li>)}
+          <li><a class={plain} href="/#tools">All tools</a></li>
+        </ul>
       </nav>
 
-      <p class="sm:text-right">
+      <nav aria-label="Company and legal">
+        <h2 class="eyebrow text-ink">Company</h2>
+        <ul class="mt-3 space-y-2">
+          {company.map(([label, href]) => <li><a class={plain} href={href}>{label}</a></li>)}
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="eyebrow text-ink">Follow</h2>
+        <ul class="mt-3 space-y-2">
+          <li>
+            <a class="inline-flex items-center gap-2 hover:text-ink hover:underline underline-offset-4" href={REPO_URL} target="_blank" rel="noopener noreferrer">
+              <Icon name="code" size={15} />Built by {AUTHOR_HANDLE}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col justify-between gap-3 border-t border-line pt-6 text-xs sm:flex-row">
+      <p>© {new Date().getFullYear()} {SITE_NAME}. Free software under the <a class={link} href={`${REPO_URL}/blob/main/LICENSE`} target="_blank" rel="noopener noreferrer">MIT License</a>.</p>
+      <p class="sm:max-w-md sm:text-right">
         Uses open-source software, including{' '}
         {libraries.map((library, index) => (
           <Fragment>

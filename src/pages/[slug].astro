@@ -83,25 +83,28 @@ const specs =
 ---
 
 <Base title={`${tool.title} | ${SITE_NAME}`} description={tool.description} path={path} schema={schema}>
-  <div class="container-app">
-    <div class="pt-8 pb-7">
+  <div class="relative isolate overflow-hidden">
+    <div class="hero-glow absolute inset-0 -z-10 opacity-60" aria-hidden="true"></div>
+    <div class="container-app pt-8 pb-7">
       <nav aria-label="Breadcrumb" class="mb-4 flex items-center gap-2 text-[13px] text-muted">
         <a href="/" class="inline-flex items-center gap-1.5 hover:text-ink"><Icon name="arrowLeft" size={14} />All tools</a>
         <span aria-hidden="true">/</span>
         <a href={`/#${CATEGORY_UI[tool.category].key}`} class="hover:text-ink">{tool.category}</a>
       </nav>
       <div class="flex items-start gap-4">
-        <span class="hidden size-12 shrink-0 items-center justify-center rounded-xl border border-line bg-surface text-accent-text sm:flex">
+        <span class="tile hidden size-12 sm:flex" data-tone={CATEGORY_UI[tool.category].key}>
           <Icon name={ui.icon} size={24} />
         </span>
         <div>
-          <h1 class="text-3xl font-bold tracking-[-0.02em] text-balance">{heading}</h1>
+          <h1 class="text-3xl font-extrabold tracking-[-0.03em] text-balance sm:text-4xl">{heading}</h1>
           <p class="mt-1.5 text-[15px] text-muted">{tool.summary}</p>
         </div>
       </div>
     </div>
+  </div>
 
-    <div class="grid items-start gap-6 pb-16 lg:grid-cols-[minmax(0,65fr)_minmax(0,35fr)]">
+  <div class="container-app">
+    <div class="mt-6 grid items-start gap-6 pb-16 lg:grid-cols-[minmax(0,65fr)_minmax(0,35fr)]">
       <div class="min-w-0">
         {tool.kind === 'image' && <ImageTool tool={tool} />}
         {tool.kind === 'merge-pdf' && <MergePdfTool />}
@@ -146,7 +149,7 @@ const specs =
           {tool.steps.map((step, index) => (
             <li class="group relative flex gap-4 pb-7 last:pb-0">
               <span class="absolute top-8 bottom-1 left-[13px] w-px bg-line group-last:hidden" aria-hidden="true"></span>
-              <span class="flex size-7 shrink-0 items-center justify-center rounded-full border border-line bg-surface font-mono text-xs font-medium">{index + 1}</span>
+              <span class="flex size-7 shrink-0 items-center justify-center rounded-full font-mono text-xs font-semibold text-white" style="background-image:linear-gradient(135deg,var(--brand-a),var(--brand-b))">{index + 1}</span>
               <div class="pt-0.5">
                 <h3 class="text-sm font-semibold">{step.title}</h3>
                 <p class="mt-1 text-sm leading-relaxed text-muted">{step.text}</p>
@@ -175,8 +178,8 @@ const specs =
       <ul class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {related.map((other) => (
           <li>
-            <a href={`/${other.slug}`} class="flex h-full items-center gap-3 rounded-xl border border-line bg-surface p-3.5 text-sm font-medium transition-colors hover:border-accent">
-              <Icon name={TOOL_UI[other.slug]!.icon} size={18} class="shrink-0 text-muted" />
+            <a href={`/${other.slug}`} class="flex h-full items-center gap-3 rounded-xl border border-line bg-surface p-3.5 text-sm font-medium transition duration-200 hover:-translate-y-0.5 hover:border-accent hover:shadow-[0_10px_30px_-12px_rgb(91_61_245/0.35)]">
+              <span class="tile size-9" data-tone={CATEGORY_UI[other.category].key}><Icon name={TOOL_UI[other.slug]!.icon} size={18} /></span>
               {other.name}
             </a>
           </li>
